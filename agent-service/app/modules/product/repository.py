@@ -50,6 +50,7 @@ class ProductRepository:
         premium_min: Decimal | None,
         limit_per_category: int,
     ) -> list[Product]:
+        """获取产品列表"""
         # 每个险种查limit_per_category条，所以先定义list，收集结果
         candidate_products: list[Product] = []
 
@@ -62,6 +63,7 @@ class ProductRepository:
             if premium_min is not None:
                 conditions.append(Product.min_premium < premium_min)
 
+            # 按价格升序、id升序查询，保留limit_per_category条
             products = await self.session.scalars(
                 select(Product)
                 .where(*conditions)
@@ -74,3 +76,10 @@ class ProductRepository:
             candidate_products.extend(products.all())
 
         return candidate_products
+
+    async def find_by_ids(self, ids: list[int]) -> list[Product]:
+        """按id列表查询"""
+        result = await self.session.scalars(
+            select(Product).where(Product.id.in_(ids), Product.status == "active")
+        )
+        return result.all()

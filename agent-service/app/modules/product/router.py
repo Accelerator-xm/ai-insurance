@@ -1,8 +1,7 @@
 from fastapi import APIRouter, Depends, Query
 from sqlalchemy.ext.asyncio import AsyncSession
 from decimal import Decimal
-from app.common.schemas import PageResult
-from app.infra.database import get_session, AsyncSessionFactory
+from app.infra.database import get_session
 from app.modules.product.schemas import ProductResponse
 from app.modules.product.service import ProductService
 
@@ -19,6 +18,7 @@ async def list_product(
     category: str | None = None,
     service:ProductService = Depends(get_product_service)
 ):
+    """获取产品列表"""
     # 调用Service，返回product列表
     # service.list_product 返回的是 list[Product]，但是要求的是 list[ProductResponse]
     # fastapi会自动转换
@@ -30,12 +30,22 @@ async def list_product(
 async def list_candidates(
     categories: list[str] = Query(min_length=1),
     premium_min: Decimal | None = None,
-    limit_per_category: int = 5,
+    limit_per_category: int = Query(5, ge=1),
     service:ProductService = Depends(get_product_service)
 ) -> list[ProductResponse]:
+    """获取候选列表"""
     # 2.查询结果
     return await service.list_candidates(
         categories=categories,
         premium_min=premium_min,
         limit_per_category=limit_per_category,
     )
+
+
+@router.get("/{product_id}", response_model=ProductResponse)
+async def get_product(
+    product_id: int,
+    service: ProductService = Depends(get_product_service),
+):
+    """获取单个产品"""
+    return await service.get_product(product_id)

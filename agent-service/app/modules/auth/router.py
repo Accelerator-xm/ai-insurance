@@ -68,8 +68,8 @@ def set_cookie(response: Response, result) -> AuthResponse:
 @router.post("/register", response_model=AuthResponse)
 async def register(
     request: RegisterRequest, 
-    response: Response, service: 
-    AuthService = Depends(get_service)
+    response: Response, 
+    service: AuthService = Depends(get_service)
 ) -> AuthResponse:
     """注册"""
     return set_cookie(response, await service.register(request))
