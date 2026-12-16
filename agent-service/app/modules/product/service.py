@@ -25,7 +25,7 @@ class ProductService:
         premium_min: Decimal | None,
         limit_per_category: int,
     ) -> list[Product]:
-        """获取产品列表"""
+        """按险种和保费筛选候选产品"""
         return await self.repository.find_candidates(
             categories=categories,
             premium_min=premium_min,
