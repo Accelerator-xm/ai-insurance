@@ -1,4 +1,5 @@
 from pathlib import Path
+from secrets import token_urlsafe
 
 from pydantic import Field, computed_field, PostgresDsn
 from pydantic_settings import BaseSettings, SettingsConfigDict
@@ -21,6 +22,17 @@ class AppSettings(EnvSettings):
     port: int = Field(alias="APP_PORT", default=8001)
     debug: bool = Field(alias="APP_DEBUG", default=True, description="是否开启FastAPI的DEBUG模式")
 
+class AuthSettings(EnvSettings):
+    # 密钥：用于证明 Token 是服务器签发的
+    jwt_secret: str = Field(alias="JWT_SECRET", default_factory=token_urlsafe, min_length=32)
+    # 访问 Token 的有效期，访问权限持续时间（默认30分钟）
+    access_minutes: int = Field(alias="ACCESS_TOKEN_MINUTES", default=30)
+    # 刷新 Token 的有效期，用于刷新访问Token（默认7天）
+    # 超过30分钟可以通过刷新Token更新访问Token，不需要重新登录
+    refresh_days: int = Field(alias="REFRESH_TOKEN_DAYS", default=7)
+    # Cookie 安全属性：true表示只能用https访问，false允许http
+    cookie_secure: bool = Field(alias="COOKIE_SECURE", default=False)
+
 class DatabaseSettings(EnvSettings):
     """数据库相关设置"""
     host: str = Field(alias="DB_HOST", default="localhost")
@@ -36,13 +48,14 @@ class DatabaseSettings(EnvSettings):
 
     def build_url(self, scheme: str):
         # 自动拼接URL路径
-        # 例如：postgresql+asyncpg://insurance:insurance123@localhost:5432
+        # 例如：postgresql+asyncpg://insurance:insurance123@localhost:5432/insurance
         return PostgresDsn.build(
             scheme=scheme,
             host=self.host,
             port=self.port,
             username=self.user,
-            password=self.password
+            password=self.password,
+            path=self.name
         ).encoded_string()
 
     # property装饰器: 可以通过属性读取 self.url
@@ -60,7 +73,7 @@ class DatabaseSettings(EnvSettings):
 
 class LLMSettings(EnvSettings):
     """模型相关配置"""
-    api_key: str = Field(alias="DEEPSEEK_API_KEY")
+    api_key: str = Field(alias="DEEPSEEK_API_KEY", default="")
     chat_model: str = Field(alias="CHAT_MODEL", default="deepseek-v4-flash")
     dashscope_name: str = Field(alias="DASHSCOPE_NAME")
     dashscope_api_key: str = Field(alias="DASHSCOPE_API_KEY")
@@ -72,7 +85,9 @@ class LoggingSettings(EnvSettings):
 
 class RAGSettings(EnvSettings):
     """RAG相关配置"""
+    # 文档解析器
     mineru_token: str = Field(alias="MINERU_TOKEN")
+    # 向量数据库
     milvus_host: str = Field(alias="MILVUS_HOST", default="127.0.0.1")
     milvus_port: int = Field(alias="MILVUS_PORT", default=19530)
 
@@ -83,6 +98,7 @@ class RAGSettings(EnvSettings):
 
 class Settings(BaseSettings):
     app: AppSettings = Field(default_factory=AppSettings)
+    auth: AuthSettings = Field(default_factory=AuthSettings)
     db: DatabaseSettings = Field(default_factory=DatabaseSettings)
     llm: LLMSettings = Field(default_factory=LLMSettings)
     logging: LoggingSettings = Field(default_factory=LoggingSettings)
