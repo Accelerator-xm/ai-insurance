@@ -12,17 +12,18 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.config import settings
 from app.core.exceptions import ApplicationError
+
 from .models import RefreshToken, User
 from .repository import AuthRepository
 from .schemas import AuthResponse, LoginRequest, RegisterRequest, UserResponse
 
-# 密码哈希（加密）工具
-# 默认使用 argon2
-# 其他算
+# 密码哈希工具，默认使用 argon2
+# 其他算法
 # - bcrypt：简单、兼容性好，适合大多数项目
 # - argon2id：目前密码哈希竞赛冠军，安全性更高
 # - sha256 + 自己加盐：不推荐，容易写 bug，而且是快哈希
 passwords = PasswordHash.recommended()
+
 
 def token_hash(token: str) -> str:
     # encode将字符串转换成字节
@@ -31,23 +32,43 @@ def token_hash(token: str) -> str:
 
 
 class AuthService:
-
     def __init__(self, session: AsyncSession):
         self.session = session
         self.repository = AuthRepository(session)
 
-    async def register(self, request: RegisterRequest):
+    async def verify_access_token(self, token: str) -> int:
+        """验证访问令牌并返回当前有效用户的 ID"""
+        try:
+            claims = jwt.decode(
+                token,
+                settings.auth.jwt_secret,
+                algorithms=["HS256"],
+                options={"require": ["user_id", "exp"]},
+            )
+            user_id = int(claims["user_id"])
+        except (jwt.InvalidTokenError, ValueError, TypeError) as exc:
+            raise ApplicationError(401, "UNAUTHORIZED", "无效或已过期的访问令牌") from exc
+
+        user = await self.repository.find_by_id(user_id)
+        if not user or user.status != "active":
+            raise ApplicationError(401, "UNAUTHORIZED", "用户不存在或已停用")
+        return user.id
+
+    async def register(self, request: RegisterRequest) -> tuple[AuthResponse, str]:
         """注册"""
         username = request.username.strip()
         email = request.email.strip().lower()
 
         # 用户名、邮箱、密码格式检查
         if (
-            not username or len(username) > 80 or len(request.password) < 6
-            or len(email) > 160 or not re.fullmatch(r"[^@\s]+@[^@\s]+", email)
+            not username
+            or len(username) > 80
+            or len(request.password) < 6
+            or len(email) > 160
+            or not re.fullmatch(r"[^@\s]+@[^@\s]+", email)
         ):
             raise ApplicationError(400, "INVALID_REGISTER_REQUEST", "请检查用户名、邮箱和密码长度")
-        
+
         # 检查用户名和邮箱是否存在
         if await self.repository.find_user(username, email):
             raise ApplicationError(409, "USER_EXISTS", "用户名或邮箱已存在")
@@ -58,9 +79,13 @@ class AuthService:
         # 如果直接在异步函数中调用：执行期间，它会占用当前线程，阻塞事件循环
         # to_thread()会将同步哈希任务交给线程池中的工作线程执行
         # passwords.hash(password) 密码加密
-        user = User(username=username, email=email, display_name=username,
-                    password_hash=await to_thread(passwords.hash, request.password))
-        self.session.add(user)
+        user = User(
+            username=username,
+            email=email,
+            display_name=username,
+            password_hash=await to_thread(passwords.hash, request.password),
+        )
+        self.repository.add_user(user)
         try:
             await self.session.flush()  # 发送到数据库但不commit
         except IntegrityError as exc:
@@ -68,30 +93,29 @@ class AuthService:
         # 注册完直接登录
         return await self.issue(user)
 
-    async def login(self, request: LoginRequest):
+    async def login(self, request: LoginRequest) -> tuple[AuthResponse, str]:
         """登录"""
         username = request.username.strip()
-        # 用户名查找用户
-        # username.lower()占位符，本来应该传递邮箱
+        # 同一个输入框支持用户名和邮箱，邮箱统一按小写查询
         user = await self.repository.find_user(username, username.lower())
-        
+
         try:
             # passwords.verify(password, password_hash) 密码验证
             valid = user and await to_thread(passwords.verify, request.password, user.password_hash)
         except UnknownHashError:
             valid = False
-        
+
         if not valid:
             raise ApplicationError(400, "INVALID_CREDENTIALS", "用户名/邮箱或密码错误")
         # 生成登录token
         return await self.issue(user)
 
-    async def issue(self, user: User):
+    async def issue(self, user: User) -> tuple[AuthResponse, str]:
         """签发 Token"""
 
         if user.status != "active":
             raise ApplicationError(400, "INACTIVE_USER", "用户已被停用")
-        
+
         now = datetime.now(UTC)
         # 生成 Access Token
         # JWT 是一种用于在客户端和服务器之间传递身份信息的令牌格式
@@ -102,28 +126,36 @@ class AuthService:
         # jti：JWT 唯一标识符，可用于单个 Token 撤销；Token 黑名单；登录会话追踪；防止某个 Token 被重复使用
         # token_urlsafe() 是 Python 的随机令牌生成函数，会生成适合 URL 安全传输的随机字符串
         # HS256：使用 HMAC-SHA256 算法进行签名，对称签名算法，签发和验证使用同一个密钥
-        access = jwt.encode({
-            "user_id": user.id, "username": user.username, "jti": token_urlsafe(16),
-            "exp": now + timedelta(minutes=settings.auth.access_minutes),
-        }, settings.auth.jwt_secret, algorithm="HS256")
+        access = jwt.encode(
+            {
+                "user_id": user.id,
+                "username": user.username,
+                "jti": token_urlsafe(16),
+                "exp": now + timedelta(minutes=settings.auth.access_minutes),
+            },
+            settings.auth.jwt_secret,
+            algorithm="HS256",
+        )
         # 生成 Refresh Token
         refresh = token_urlsafe(32)
         # 将 Refresh Token 的哈希值保存到数据库
-        self.session.add(RefreshToken(
-            token_hash=token_hash(refresh), user_id=user.id,
+        refresh_token = RefreshToken(
+            token_hash=token_hash(refresh),
+            user_id=user.id,
             expires_at=now + timedelta(days=settings.auth.refresh_days),
-        ))
+        )
+        self.repository.add_refresh_token(refresh_token)
         await self.session.commit()
         return AuthResponse(access_token=access, user=UserResponse.model_validate(user)), refresh
 
-    async def refresh(self, token: str):
+    async def refresh(self, token: str) -> tuple[AuthResponse, str]:
         """刷新token"""
         # 删除旧refresh token记录
         user_id = await self.repository.revoke(token_hash(token))
         if not user_id:
             raise ApplicationError(401, "INVALID_REFRESH_TOKEN", "登录已过期，请重新登录")
         # 获取对应user
-        user = await self.session.get(User, user_id)
+        user = await self.repository.find_by_id(user_id)
         if not user:
             raise ApplicationError(404, "USER_NOT_FOUND", "用户不存在")
         # 重新生成token

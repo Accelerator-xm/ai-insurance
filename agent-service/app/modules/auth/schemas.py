@@ -25,3 +25,8 @@ class AuthResponse(BaseSchema):
     access_token: str
     token_type: str = "Bearer"
     user: UserResponse
+
+
+class LogoutResponse(BaseSchema):
+    """退出登录响应"""
+    ok: bool = True

@@ -1,6 +1,5 @@
 from typing import Annotated
 
-import jwt
 from fastapi import APIRouter, Cookie, Depends, Response
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -8,8 +7,8 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.core.config import settings
 from app.core.exceptions import ApplicationError
 from app.infra.database import AsyncSessionFactory, get_session
-from .models import User
-from .schemas import AuthResponse, LoginRequest, RegisterRequest
+
+from .schemas import AuthResponse, LoginRequest, LogoutResponse, RegisterRequest
 from .service import AuthService
 
 router = APIRouter(prefix="/api/v1/auth", tags=["用户认证"])
@@ -28,18 +27,9 @@ async def optional_user(credentials: HTTPAuthorizationCredentials | None = Depen
     # 没有token -> 未登录
     if not credentials:
         return None
-    try:
-        claims = jwt.decode(credentials.credentials, settings.auth.jwt_secret, algorithms=["HS256"],
-                            options={"require": ["user_id", "exp"]})
-        user_id = int(claims["user_id"])
-    except (jwt.InvalidTokenError, ValueError, TypeError) as exc:
-        raise ApplicationError(401, "UNAUTHORIZED", "无效或已过期的访问令牌") from exc
-
+    # 身份查询使用独立会话，业务 Service 可以自行开启事务
     async with AsyncSessionFactory() as session:
-        user = await session.get(User, user_id)
-        if not user or user.status != "active":
-            raise ApplicationError(401, "UNAUTHORIZED", "用户不存在或已停用")
-        return user.id
+        return await AuthService(session).verify_access_token(credentials.credentials)
 
 
 async def get_current_user(user_id: int | None = Depends(optional_user)) -> int:
@@ -51,24 +41,32 @@ async def get_current_user(user_id: int | None = Depends(optional_user)) -> int:
 CurrentUser = Annotated[int, Depends(get_current_user)]
 
 
-def get_service(session: AsyncSession = Depends(get_session)):
+def get_service(session: AsyncSession = Depends(get_session)) -> AuthService:
     return AuthService(session)
 
 
-def set_cookie(response: Response, result) -> AuthResponse:
+def set_cookie(response: Response, result: tuple[AuthResponse, str]) -> AuthResponse:
     """设置cookie"""
     auth, token = result
     # 设置响应头
     # refresh_token放入cookie
-    response.set_cookie("refresh_token", token, httponly=True, secure=settings.auth.cookie_secure,
-                        samesite="lax", path=router.prefix, max_age=settings.auth.refresh_days * 86400)
+    response.set_cookie(
+        "refresh_token",
+        token,
+        httponly=True,
+        secure=settings.auth.cookie_secure,
+        samesite="lax",
+        path=router.prefix,
+        max_age=settings.auth.refresh_days * 86400,
+    )
     # 响应体
     return auth
 
+
 @router.post("/register", response_model=AuthResponse)
 async def register(
-    request: RegisterRequest, 
-    response: Response, 
+    request: RegisterRequest,
+    response: Response,
     service: AuthService = Depends(get_service)
 ) -> AuthResponse:
     """注册"""
@@ -77,8 +75,8 @@ async def register(
 
 @router.post("/login", response_model=AuthResponse)
 async def login(
-    request: LoginRequest, 
-    response: Response, 
+    request: LoginRequest,
+    response: Response,
     service: AuthService = Depends(get_service)
 ) -> AuthResponse:
     """登录"""
@@ -87,22 +85,22 @@ async def login(
 
 @router.post("/refresh", response_model=AuthResponse)
 async def refresh(
-    response: Response, 
-    refresh_token: str = Cookie(""), 
+    response: Response,
+    refresh_token: str = Cookie(""),
     service: AuthService = Depends(get_service)
 ) -> AuthResponse:
     """刷新token"""
     return set_cookie(response, await service.refresh(refresh_token))
 
 
-@router.post("/logout")
+@router.post("/logout", response_model=LogoutResponse)
 async def logout(
-    response: Response, 
-    refresh_token: str = Cookie(""), 
+    response: Response,
+    refresh_token: str = Cookie(""),
     service: AuthService = Depends(get_service)
-):
+) -> LogoutResponse:
     """退出登录"""
     await service.logout(refresh_token)
     # 删除cookie中的refresh_token记录
     response.delete_cookie("refresh_token", path=router.prefix)
-    return {"ok": True}
+    return LogoutResponse()

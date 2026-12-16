@@ -7,6 +7,8 @@ from app.common.models import Base, CreateAtMixin, UpdateAtMixin
 
 
 class User(Base, CreateAtMixin, UpdateAtMixin):
+    """商城用户"""
+
     __tablename__ = "users"
 
     id: Mapped[int] = mapped_column(BigInteger, primary_key=True)
@@ -18,6 +20,8 @@ class User(Base, CreateAtMixin, UpdateAtMixin):
 
 
 class RefreshToken(Base):
+    """刷新令牌的哈希值和有效期"""
+
     __tablename__ = "refresh_tokens"
 
     token_hash: Mapped[str] = mapped_column(primary_key=True)

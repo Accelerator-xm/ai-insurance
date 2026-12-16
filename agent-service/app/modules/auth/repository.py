@@ -5,14 +5,20 @@ from .models import RefreshToken, User
 
 
 class AuthRepository:
-
     def __init__(self, session: AsyncSession):
         self.session = session
 
-    async def find_user(self, username: str, email: str) -> User | None:
-        """查找用户：使用账号或邮箱"""
+    def add_user(self, user: User):
+        self.session.add(user)
 
-        # 账号或邮箱 查找用户
+    def add_refresh_token(self, token: RefreshToken):
+        self.session.add(token)
+
+    async def find_by_id(self, user_id: int) -> User | None:
+        return await self.session.get(User, user_id)
+
+    async def find_user(self, username: str, email: str) -> User | None:
+        """通过用户名或邮箱查找用户"""
         return await self.session.scalar(
             select(User).where(or_(User.username == username, User.email == email))
         )
