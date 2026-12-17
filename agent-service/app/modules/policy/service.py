@@ -55,6 +55,7 @@ class PolicyService:
             insured_name=plan.insured_profile.get("name"),
             holder_name=plan.insured_profile.get("holder_name"),
             payment_frequency="annual",
+            # 没有试算记录就用预算值：item.annual_premium_budget
             premium_amount=quote.total_premium if quote else item.annual_premium_budget,
             coverage_amount=answers.get("coverage.coverage_amount"),
             policy_snapshot={
