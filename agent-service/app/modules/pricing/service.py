@@ -92,8 +92,10 @@ class PricingService:
         """校验报价归属及有效期，按请求顺序返回报价"""
         quotes = await self.repository.find_quotes(user_id, ids)
         if len(quotes) != len(ids):
+            # 存在报价不存在
             raise ApplicationError(404, "QUOTE_NOT_FOUND", "报价不存在，请登录后重新试算")
         if any(q.expires_at <= datetime.now(UTC) for q in quotes.values()):
+            # 存在报价过期
             raise ApplicationError(409, "QUOTE_EXPIRED", "报价已过期，请重新试算")
         # 按照原ids列表顺序返回
         return [quotes[quote_id] for quote_id in ids]
