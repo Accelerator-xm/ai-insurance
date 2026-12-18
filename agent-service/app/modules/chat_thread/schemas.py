@@ -1,22 +1,25 @@
 from datetime import datetime
+from typing import Literal
 from uuid import UUID
 
-from pydantic import Field, field_validator
+from pydantic import ConfigDict, Field
+
+from app.agents.schemas import PlanInterrupt
 from app.common.schemas import BaseSchema
 
 
-class ChatThreadCreate(BaseSchema):
+class ChatThreadRename(BaseSchema):
+    """重命名会话"""
+
+    model_config = ConfigDict(str_strip_whitespace=True)
+    title: str = Field(min_length=1, max_length=200)
+
+
+class ChatThreadCreate(ChatThreadRename):
     """创建会话请求"""
 
     title: str = Field(default="新会话", min_length=1, max_length=200)
 
-    # 前置处理
-    @field_validator("title", mode="before")
-    @classmethod
-    def normalize_title(cls, value: str) -> str:
-        # 如果标题是 "     ", 是不合理的
-        # 去空格，"     " -> ""，则通过不了 min_length=1
-        return value.strip()
 
 class ChatThreadResponse(BaseSchema):
     """会话响应"""
@@ -26,18 +29,19 @@ class ChatThreadResponse(BaseSchema):
     created_at: datetime
     updated_at: datetime
 
-from typing import Literal
-
 
 class ChatMessageResponse(BaseSchema):
-    """历史消息"""
+    """用户可见的历史消息和附加信息"""
 
+    id: str | None
     role: Literal["user", "assistant"]
     content: str
+    additional_info: dict | None = None
 
 
 class ChatHistoryResponse(BaseSchema):
-    """对话历史列表"""
+    """会话历史和待确认方案"""
 
     thread_id: UUID
     messages: list[ChatMessageResponse]
+    interrupt: PlanInterrupt | None = None

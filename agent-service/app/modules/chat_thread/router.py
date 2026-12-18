@@ -1,19 +1,22 @@
-from typing import Annotated
+from uuid import UUID
 
-from fastapi import APIRouter, Depends, Header, Request
+from fastapi import APIRouter, Depends, Request
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.infra.database import get_session
-from .schemas import *
+from app.modules.auth.router import CurrentUser
+
+from .schemas import ChatHistoryResponse, ChatThreadCreate, ChatThreadRename, ChatThreadResponse
 from .service import ChatThreadService
 
-router = APIRouter(prefix="/api/v1/chat-threads", tags=["会话管理的接口"])
+router = APIRouter(prefix="/api/v1/chat-threads", tags=["会话管理"])
 
 
 def get_service(
     request: Request,
     session: AsyncSession = Depends(get_session),
-):
+) -> ChatThreadService:
+    # 全局智能体
     agent = request.app.state.agent
     return ChatThreadService(session, agent)
 
@@ -21,54 +24,47 @@ def get_service(
 @router.post("", response_model=ChatThreadResponse)
 async def create_chat_thread(
     request: ChatThreadCreate,
-    # Annotated表示注释，相当于：数据类型 + 来源
-    # user_id: int = Header(alias="x-user-id")
-    user_id: Annotated[int, Header(alias="x-user-id")],
+    user_id: CurrentUser,
     service: ChatThreadService = Depends(get_service),
 ):
     """创建会话"""
-
     return await service.add(user_id, request.title)
 
 
 @router.get("", response_model=list[ChatThreadResponse])
 async def list_by_user(
-    user_id: Annotated[int, Header(alias="x-user-id")],
+    user_id: CurrentUser,
     service: ChatThreadService = Depends(get_service),
 ):
     """查询会话列表"""
-
     return await service.list_by_user(user_id)
 
 
 @router.delete("/{thread_id}", status_code=204)
 async def remove(
-    thread_id: str,
-    user_id: Annotated[int, Header(alias="x-user-id")],
+    thread_id: UUID,
+    user_id: CurrentUser,
     service: ChatThreadService = Depends(get_service),
 ):
     """删除会话"""
-
     await service.remove(user_id, thread_id)
 
 
 @router.patch("/{thread_id}", response_model=ChatThreadResponse)
 async def rename(
-    thread_id: str,
-    request: ChatThreadCreate,
-    user_id: Annotated[int, Header(alias="x-user-id")],
+    thread_id: UUID,
+    request: ChatThreadRename,
+    user_id: CurrentUser,
     service: ChatThreadService = Depends(get_service),
 ):
     """重命名会话"""
-
     return await service.rename(user_id, thread_id, request.title)
 
 @router.get("/{thread_id}/messages", response_model=ChatHistoryResponse)
-async def rename(
-    thread_id: str,
-    user_id: Annotated[int, Header(alias="x-user-id")],
+async def get_messages(
+    thread_id: UUID,
+    user_id: CurrentUser,
     service: ChatThreadService = Depends(get_service),
 ):
-    """查询当前用户的指定会话"""
-
+    """获取会话历史和待确认方案"""
     return await service.get_chat_history(user_id, thread_id)
