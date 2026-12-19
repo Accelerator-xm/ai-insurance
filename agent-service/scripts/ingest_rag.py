@@ -16,12 +16,14 @@ logger = get_logger(__name__)
 
 async def main() -> None:
     # 1.初始化EmbeddingModel
+    # 词嵌入模型，用于把字符串转换成向量
     embeddings = OllamaEmbeddings(
         model="qwen3-embedding:0.6b",  # 性价比高的模型
         dimensions=1024,  # 可选：减少维度以节省存储
     )
 
     # 2.初始化VectorStore，会自动创建Collection
+    # 向量数据库，用于存储和检索
     vector_store = Milvus(
         embedding_function=embeddings,
         collection_name="insurance_collection",

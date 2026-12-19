@@ -31,4 +31,10 @@ dependencies = [
     "uvicorn>=0.51.0",
 ]
 
+[tool.ruff]
+line-length = 110
+
+[tool.ruff.lint.flake8-bugbear]
+extend-immutable-calls = ["fastapi.Depends", "fastapi.Query"]
+
 

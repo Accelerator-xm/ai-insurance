@@ -1,14 +1,18 @@
 from langchain_milvus import Milvus
 from pymilvus import Function, FunctionType
 
+from app.core.logging import get_logger
 from app.infra.database import AsyncSessionFactory
+
 from .repository import ParentChunkRepository
+
+logger = get_logger(__name__)
 
 
 def create_cross_encoder_ranker(query: str):
     # 重排器函数
     return Function(
-        name="dashscope_semantic_ranker",  # ranker名词，唯一即可
+        name="dashscope_semantic_ranker",  # ranker名字，唯一即可
         input_field_names=["text"],  # 原始文档字段
         function_type=FunctionType.RERANK,  # ranker类型，这里是固定值
         params={
@@ -40,7 +44,7 @@ class ParentChunkRetriever:
         parent_ids = list(
             # 取字典的key -> 唯一
             dict.fromkeys(
-                child.metadata.get("parent_id") for child in child_chunks
+                str(child.metadata["parent_id"]) for child in child_chunks if child.metadata.get("parent_id")
             )
         )
         if not parent_ids:
@@ -60,6 +64,11 @@ class ParentChunkRetriever:
             for parent in parents
         }
 
+        # 如果 Milvus 检索到了子块，但是 PostgreSQL 中找不到对应父块，就记录警告日志
+        missing = set(parent_ids) - parent_id_dict.keys()
+        if missing:
+            logger.warning("未找到产品对应的父块", product_id=product_id, parent_ids=list(missing))
+
         # 4.2.遍历parent_ids，逐一找到parent，放到列表中
         parent_chunks = [
             parent_id_dict.get(id)
@@ -68,4 +77,5 @@ class ParentChunkRetriever:
 
         return parent_chunks
 
-
+    def close(self) -> None:
+        self._vector_store.client.close()

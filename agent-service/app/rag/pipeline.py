@@ -53,7 +53,7 @@ class RAGPipeline:
                 ("###", "h3"),
                 ("####", "h4"),
             ],
-            strip_headers=True,
+            strip_headers=True, # 标题信息从page_content中移除，保存在metadata中
         )
         self._child_splitter = RecursiveCharacterTextSplitter(
             chunk_size=500,
@@ -81,6 +81,7 @@ class RAGPipeline:
         file_path = Path(APP_ROOT / "data" / "raw" / "kb" / clause_name)
         result = self._mineru.extract(str(file_path))
 
+        # 由于保险条款经常采用复杂的表格排版，直接解析出来的 Markdown 可能存在标题层级错误、段落错乱等问题
         # 2.使用大模型优化Markdown
         response = self._model.invoke(
             [
@@ -102,6 +103,7 @@ class RAGPipeline:
 
         # 2.遍历父块，继续切分子块
         for section in sections:
+            # 获取标题列表
             section_path = list(section.metadata.values())
             parent = ParentChunk(
                 id=uuid4(),
