@@ -1,16 +1,15 @@
-import {
-  CustomerServiceOutlined,
-  LoginOutlined,
-  SafetyCertificateOutlined,
-} from '@ant-design/icons';
+import { CustomerServiceOutlined, LoginOutlined, SafetyCertificateOutlined } from '@ant-design/icons';
 import { Alert, Button, Empty, Modal, Segmented, Skeleton } from 'antd';
 import { useEffect, useState } from 'react';
 
-import { listProducts } from './api';
+import { AccountDrawer } from './AccountDrawer';
+import { createOrder, getProduct, isUnauthorized, listProducts } from './api';
 import { AuthModal } from './AuthModal';
 import { CATEGORY_LABELS } from './categoryLabels';
+import { formatMoney } from './format';
+import { PremiumForm, QuoteSummary } from './PremiumForm';
 import { ProductCard } from './ProductCard';
-import type { AuthSession, InsuranceCategory, Product } from './types';
+import type { ApplyProductTarget, AuthSession, InsuranceCategory, Product, Quote } from './types';
 
 type CategoryFilter = InsuranceCategory | 'all';
 
@@ -28,6 +27,8 @@ interface HomePageProps {
   onAuthenticated: (session: AuthSession) => void;
   onLogout: () => void;
   onConsult: () => void;
+  onSessionExpired: () => void;
+  onApplyProduct: (target: ApplyProductTarget) => void;
 }
 
 export function HomePage({
@@ -36,6 +37,8 @@ export function HomePage({
   onAuthenticated,
   onLogout,
   onConsult,
+  onSessionExpired,
+  onApplyProduct,
 }: HomePageProps) {
   const [category, setCategory] = useState<CategoryFilter>('all');
   const [products, setProducts] = useState<Product[]>([]);
@@ -44,6 +47,10 @@ export function HomePage({
   const [authOpen, setAuthOpen] = useState(initialAuthOpen);
   const [consultAfterLogin, setConsultAfterLogin] = useState(initialAuthOpen);
   const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
+  const [accountTab, setAccountTab] = useState<'plans' | 'orders' | null>(null);
+  const [quote, setQuote] = useState<Quote | null>(null);
+  const [ordering, setOrdering] = useState(false);
+  const [orderError, setOrderError] = useState('');
   const [reloadKey, setReloadKey] = useState(0);
 
   useEffect(() => {
@@ -67,6 +74,32 @@ export function HomePage({
     setAuthOpen(true);
   }
 
+  async function order() {
+    if (!quote) return;
+    setOrdering(true);
+    setOrderError('');
+    try {
+      await createOrder(quote.quote_id);
+      setSelectedProduct(null);
+      setAccountTab('orders');
+    } catch (reason) {
+      if (isUnauthorized(reason)) onSessionExpired();
+      else setOrderError(reason instanceof Error ? reason.message : '创建订单失败');
+    } finally {
+      setOrdering(false);
+    }
+  }
+
+  async function showDetail(product: Product) {
+    setQuote(null);
+    setOrderError('');
+    try {
+      setSelectedProduct(await getProduct(product.id));
+    } catch (reason) {
+      setError(reason instanceof Error ? reason.message : '产品详情加载失败');
+    }
+  }
+
   function consult() {
     if (session) {
       onConsult();
@@ -87,18 +120,30 @@ export function HomePage({
       <header className="site-header">
         <div className="site-header__inner">
           <a className="brand" href="/" aria-label="安心保首页">
-            <span className="brand__mark"><SafetyCertificateOutlined /></span>
-            <span><strong>安心保</strong><small>保险优选平台</small></span>
+            <span className="brand__mark">
+              <SafetyCertificateOutlined />
+            </span>
+            <span>
+              <strong>安心保</strong>
+              <small>保险优选平台</small>
+            </span>
           </a>
           <nav className="site-nav" aria-label="主导航">
-            <a className="is-active" href="#products">保险产品</a>
+            <a className="is-active" href="#products">
+              保险产品
+            </a>
             <a href="#service">服务保障</a>
           </nav>
           <div className="site-actions">
             {session ? (
               <>
-                <span className="user-name">{session.user.displayName || session.user.username}</span>
-                <Button type="text" onClick={onLogout}>退出</Button>
+                <span className="user-name">{session.user.display_name || session.user.username}</span>
+                <Button type="text" onClick={() => setAccountTab('plans')}>
+                  我的保障
+                </Button>
+                <Button type="text" onClick={onLogout}>
+                  退出
+                </Button>
               </>
             ) : (
               <>
@@ -131,11 +176,7 @@ export function HomePage({
             <span>{loading ? '正在加载' : `共 ${products.length} 款产品`}</span>
           </div>
           <div className="category-filter" aria-label="按保险类型筛选">
-            <Segmented<CategoryFilter>
-              value={category}
-              options={CATEGORY_OPTIONS}
-              onChange={setCategory}
-            />
+            <Segmented<CategoryFilter> value={category} options={CATEGORY_OPTIONS} onChange={setCategory} />
           </div>
 
           {error ? (
@@ -152,13 +193,15 @@ export function HomePage({
           {loading ? (
             <div className="product-grid" aria-label="产品加载中">
               {Array.from({ length: 6 }, (_, index) => (
-                <div className="product-skeleton" key={index}><Skeleton active /></div>
+                <div className="product-skeleton" key={index}>
+                  <Skeleton active />
+                </div>
               ))}
             </div>
           ) : products.length ? (
             <div className="product-grid">
               {products.map((product) => (
-                <ProductCard key={product.id} product={product} onView={setSelectedProduct} />
+                <ProductCard key={product.id} product={product} onView={showDetail} />
               ))}
             </div>
           ) : (
@@ -167,14 +210,33 @@ export function HomePage({
         </section>
 
         <section className="service-strip" id="service">
-          <div><strong>多家产品</strong><span>覆盖常见保障需求</span></div>
-          <div><strong>信息清晰</strong><span>条款重点集中展示</span></div>
-          <div><strong>顾问协助</strong><span>按预算和需求组合建议</span></div>
+          <div>
+            <strong>多家产品</strong>
+            <span>覆盖常见保障需求</span>
+          </div>
+          <div>
+            <strong>信息清晰</strong>
+            <span>条款重点集中展示</span>
+          </div>
+          <div>
+            <strong>顾问协助</strong>
+            <span>按预算和需求组合建议</span>
+          </div>
         </section>
       </main>
 
-      <footer className="site-footer">保险产品信息仅供参考，具体保障责任以保险合同和实际投保页面为准。</footer>
+      <footer className="site-footer">
+        保险产品信息仅供参考，具体保障责任以保险合同和实际投保页面为准。
+      </footer>
 
+      {accountTab && session && (
+        <AccountDrawer
+          initialTab={accountTab}
+          onClose={() => setAccountTab(null)}
+          onApplyProduct={onApplyProduct}
+          onSessionExpired={onSessionExpired}
+        />
+      )}
       <AuthModal
         open={authOpen}
         onCancel={() => {
@@ -188,8 +250,12 @@ export function HomePage({
         open={selectedProduct !== null}
         title={selectedProduct?.name}
         footer={[
-          <Button key="close" onClick={() => setSelectedProduct(null)}>关闭</Button>,
-          <Button key="consult" type="primary" onClick={consult}>咨询顾问</Button>,
+          <Button key="close" onClick={() => setSelectedProduct(null)}>
+            关闭
+          </Button>,
+          <Button key="consult" type="primary" onClick={consult}>
+            咨询顾问
+          </Button>,
         ]}
         onCancel={() => setSelectedProduct(null)}
         width={620}
@@ -198,13 +264,53 @@ export function HomePage({
           <div className="product-detail">
             <p>{selectedProduct.description}</p>
             <dl>
-              <div><dt>承保公司</dt><dd>{selectedProduct.insurer}</dd></div>
-              <div><dt>保险类型</dt><dd>{CATEGORY_LABELS[selectedProduct.category]}</dd></div>
-              <div><dt>适合人群</dt><dd>{selectedProduct.target_group}</dd></div>
-              <div><dt>保费参考</dt><dd>¥{selectedProduct.min_premium.toLocaleString('zh-CN')} 起/年</dd></div>
+              <div>
+                <dt>承保公司</dt>
+                <dd>{selectedProduct.insurer}</dd>
+              </div>
+              <div>
+                <dt>保险类型</dt>
+                <dd>{CATEGORY_LABELS[selectedProduct.category]}</dd>
+              </div>
+              <div>
+                <dt>适合人群</dt>
+                <dd>{selectedProduct.target_group ?? '暂无说明'}</dd>
+              </div>
+              <div>
+                <dt>保费参考</dt>
+                <dd>
+                  {selectedProduct.min_premium == null
+                    ? '暂无报价'
+                    : `¥${formatMoney(selectedProduct.min_premium)} 起/年`}
+                </dd>
+              </div>
             </dl>
             <h4>产品亮点</h4>
-            <ul>{selectedProduct.highlights.map((item) => <li key={item}>{item}</li>)}</ul>
+            <ul>
+              {selectedProduct.highlights.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
+            <h4>保费试算</h4>
+            <PremiumForm
+              key={selectedProduct.id}
+              productId={selectedProduct.id}
+              onQuote={setQuote}
+              onSessionExpired={onSessionExpired}
+            />
+            {quote && (
+              <div className="account-item">
+                <QuoteSummary quote={quote} />
+                {session ? (
+                  <Button onClick={order} loading={ordering}>
+                    创建演示订单（不扣款）
+                  </Button>
+                ) : (
+                  <p>登录后重新试算即可创建演示订单。</p>
+                )}
+                {orderError && <Alert type="error" message={orderError} />}
+              </div>
+            )}
           </div>
         ) : null}
       </Modal>

@@ -1,17 +1,19 @@
+import { message } from 'antd';
 import { useEffect, useState } from 'react';
 
+import { logout as logoutAccount } from './api';
 import { AdvisorPage } from './AdvisorPage';
 import { ApplicationPage } from './ApplicationPage';
 import { clearSession, readSession, saveSession } from './auth';
 import { HomePage } from './HomePage';
-import type { AuthSession } from './types';
+import type { ApplyProductTarget, AuthSession } from './types';
 
 function navigate(path: string) {
   window.history.pushState({}, '', path);
   window.dispatchEvent(new PopStateEvent('popstate'));
 }
 
-function applyPath(target: { productId: string; planId: string; itemId: string }) {
+function applyPath(target: ApplyProductTarget) {
   const params = new URLSearchParams({
     product_id: target.productId,
     plan_id: target.planId,
@@ -35,7 +37,12 @@ export default function App() {
     setSession(nextSession);
   }
 
-  function logout() {
+  async function logout() {
+    try {
+      await logoutAccount();
+    } catch {
+      message.warning('已清除本地登录信息，服务器退出请求失败');
+    }
     clearSession();
     setSession(null);
     if (path === '/advisor' || path === '/apply') navigate('/');
@@ -75,6 +82,8 @@ export default function App() {
       onAuthenticated={authenticated}
       onLogout={logout}
       onConsult={() => navigate('/advisor')}
+      onApplyProduct={(target) => navigate(applyPath(target))}
+      onSessionExpired={sessionExpired}
     />
   );
 }

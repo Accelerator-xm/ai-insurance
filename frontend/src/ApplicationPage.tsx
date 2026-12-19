@@ -8,10 +8,11 @@ import {
   SafetyCertificateOutlined,
 } from '@ant-design/icons';
 import { Alert, Button, Steps } from 'antd';
-import { useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 
-import { ApiError, markPlanItemInsured } from './api';
-import type { AuthSession } from './types';
+import { ApiError, getInsurancePlan, isUnauthorized, markPlanItemInsured } from './api';
+import { PremiumForm, QuoteSummary } from './PremiumForm';
+import type { AuthSession, PlanItem, Quote } from './types';
 
 interface ApplicationPageProps {
   session: AuthSession;
@@ -24,7 +25,7 @@ const APPLICATION_STEPS = [
   { title: '客户告知', icon: <FileTextOutlined /> },
   { title: '健康告知', icon: <HeartOutlined /> },
   { title: '保单信息', icon: <IdcardOutlined /> },
-  { title: '确认支付', icon: <CheckCircleOutlined /> },
+  { title: '模拟支付', icon: <CheckCircleOutlined /> },
 ];
 
 export function ApplicationPage({ session, onBack, onSessionExpired }: ApplicationPageProps) {
@@ -37,19 +38,45 @@ export function ApplicationPage({ session, onBack, onSessionExpired }: Applicati
   const [paid, setPaid] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
+  const [item, setItem] = useState<PlanItem>();
+  const [quote, setQuote] = useState<Quote | null>(null);
+  const [noTemplate, setNoTemplate] = useState(false);
+  const unavailable = useCallback(() => setNoTemplate(true), []);
+
+  useEffect(() => {
+    if (!planId || !itemId) return;
+    getInsurancePlan(planId)
+      .then((plan) => {
+        const selected = plan.items.find(
+          (value) => value.id === itemId && String(value.product_id) === productId,
+        );
+        if (!selected) throw new Error('方案项已变更，请返回顾问重新选择');
+        setItem(selected);
+        setPaid(selected.status === 'insured');
+      })
+      .catch((reason) => {
+        if (isUnauthorized(reason)) onSessionExpired();
+        setError(reason.message);
+      });
+  }, [planId, itemId, productId, onSessionExpired]);
+
   async function pay() {
     if (!planId || !itemId || paying || paid) return;
     setPaying(true);
     setError(null);
     try {
-      await markPlanItemInsured(session.user.id, planId, itemId);
+      await markPlanItemInsured(planId, itemId, quote?.quote_id);
       setPaid(true);
     } catch (reason) {
-      if (reason instanceof ApiError && reason.status === 401) {
+      if (isUnauthorized(reason)) {
         onSessionExpired();
         return;
       }
-      setError(reason instanceof Error ? reason.message : '支付失败，请稍后重试');
+      if (reason instanceof ApiError && reason.code === 'QUOTE_EXPIRED') {
+        setQuote(null);
+        setCurrentStep(0);
+      }
+      setError(reason instanceof Error ? reason.message : '模拟支付失败，请稍后重试');
     } finally {
       setPaying(false);
     }
@@ -61,12 +88,19 @@ export function ApplicationPage({ session, onBack, onSessionExpired }: Applicati
     <div className="application-page">
       <header className="advisor-header">
         <div className="brand">
-          <span className="brand__mark"><SafetyCertificateOutlined /></span>
-          <span><strong>安心保</strong><small>投保流程</small></span>
+          <span className="brand__mark">
+            <SafetyCertificateOutlined />
+          </span>
+          <span>
+            <strong>安心保</strong>
+            <small>投保流程</small>
+          </span>
         </div>
         <div>
-          <span>{session.user.displayName || session.user.username}</span>
-          <Button icon={<ArrowLeftOutlined />} onClick={onBack}>返回顾问</Button>
+          <span>{session.user.display_name || session.user.username}</span>
+          <Button icon={<ArrowLeftOutlined />} onClick={onBack}>
+            返回顾问
+          </Button>
         </div>
       </header>
 
@@ -74,8 +108,8 @@ export function ApplicationPage({ session, onBack, onSessionExpired }: Applicati
         <section className="application-header">
           <div>
             <span>当前产品</span>
-            <h1>{productId ? `产品 ID：${productId}` : '未选择产品'}</h1>
-            <p>投保以页面流程为主，顾问负责解释条款、填写项和注意事项。</p>
+            <h1>{item?.product.name ?? '投保演示'}</h1>
+            <p>仅用于教学演示，不会实际扣款或产生真实保险保障。</p>
           </div>
         </section>
 
@@ -86,13 +120,33 @@ export function ApplicationPage({ session, onBack, onSessionExpired }: Applicati
             <Alert
               showIcon
               type="success"
-              message="投保成功"
-              description="保单状态已更新为投保成功，后续可以在理赔演示中查询到这份保单。"
+              message="模拟投保成功"
+              description="已生成教学保单，可返回商城查看或向顾问咨询理赔流程。"
             />
           ) : (
             <div className="application-step-body">
               <h2>{APPLICATION_STEPS[currentStep].title}</h2>
-              <p>演示版本暂不填写本步骤内容，点击按钮直接进入下一步。</p>
+              {item && (
+                <div hidden={currentStep !== 0}>
+                  <PremiumForm
+                    productId={item.product_id}
+                    onQuote={setQuote}
+                    onUnavailable={unavailable}
+                    onSessionExpired={onSessionExpired}
+                  />
+                </div>
+              )}
+              {quote && <QuoteSummary quote={quote} />}
+              {noTemplate && (
+                <p>
+                  无试算模板，教学保单沿用方案年缴预算（
+                  {item?.annual_premium_budget ? `¥${item.annual_premium_budget}` : '未填写'}）。
+                </p>
+              )}
+              {currentStep === 1 && <p>模拟试算仅供参考。实际投保前请阅读产品条款、责任免除和投保须知。</p>}
+              {currentStep === 2 && <p>本次演示不收集健康信息，也不作出核保结论。</p>}
+              {currentStep === 3 && <p>教学保单将保存当前方案中的被保人画像、产品和保障信息。</p>}
+              {isLastStep && <p>确认后将该方案项标为已投保并生成教学保单，不涉及真实支付。</p>}
               {!planId || !itemId ? (
                 <Alert
                   showIcon
@@ -113,10 +167,17 @@ export function ApplicationPage({ session, onBack, onSessionExpired }: Applicati
                     disabled={!planId || !itemId}
                     onClick={() => void pay()}
                   >
-                    支付
+                    确认模拟支付
                   </Button>
                 ) : (
-                  <Button type="primary" onClick={() => setCurrentStep((step) => step + 1)}>
+                  <Button
+                    type="primary"
+                    disabled={!item || (!quote && !noTemplate)}
+                    onClick={() => {
+                      setError(null);
+                      setCurrentStep((step) => step + 1);
+                    }}
+                  >
                     下一步
                   </Button>
                 )}

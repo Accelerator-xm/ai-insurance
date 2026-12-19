@@ -15,33 +15,43 @@ import {
 import { Alert, Button, Drawer, Empty, Input, Modal, Popconfirm, Spin } from 'antd';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 
-import { attachInfoToLastAssistantMessage, normalizeAdditionalInfo } from './additionalInfo';
+import { mergeAdditionalInfo, normalizeAdditionalInfo } from './additionalInfo';
 import {
-  ApiError,
   createChatThread,
   deleteChatThread,
   getChatHistory,
   getInsurancePlan,
+  isUnauthorized,
   listChatThreads,
   renameChatThread,
   streamChat,
 } from './api';
 import { formatCategoryLabel } from './categoryLabels';
+import { formatMoney, textOf } from './format';
 import { MarkdownMessage } from './MarkdownMessage';
-import type { AdditionalInfo, AdditionalPolicy, AdditionalProduct, AuthSession, ClauseSource, PlanInterrupt } from './types';
-import type { ChatMessage, ChatThread } from './types';
+import { PolicyInfoCard } from './PolicyInfoCard';
+import type {
+  AdditionalInfo,
+  AdditionalProduct,
+  ApplyProductTarget,
+  AuthSession,
+  ChatInput,
+  ChatMessage,
+  ChatThread,
+  ClauseSource,
+  HistoryMessage,
+  Plan,
+  PlanDecision,
+  PlanInterrupt,
+  PlanItem,
+  PlanPreview,
+} from './types';
 
 interface AdvisorPageProps {
   session: AuthSession;
   onBack: () => void;
   onSessionExpired: () => void;
   onApplyProduct: (target: ApplyProductTarget) => void;
-}
-
-interface ApplyProductTarget {
-  productId: string;
-  planId: string;
-  itemId: string;
 }
 
 export function AdvisorPage({ session, onBack, onSessionExpired, onApplyProduct }: AdvisorPageProps) {
@@ -61,43 +71,45 @@ export function AdvisorPage({ session, onBack, onSessionExpired, onApplyProduct 
   const [selectedSource, setSelectedSource] = useState<SelectedSource | null>(null);
   const [planItemStatuses, setPlanItemStatuses] = useState<Record<string, ProductPlanStatus>>({});
   const bottomRef = useRef<HTMLDivElement | null>(null);
-  const userId = session.user.id;
-  const planIdsKey = useMemo(
-    () => collectPlanIds(messages, pendingInterrupt).join('|'),
-    [messages, pendingInterrupt],
+  const planIdsKey = useMemo(() => collectPlanIds(messages).join('|'), [messages]);
+
+  const loadMessages = useCallback(
+    async (threadId: string) => {
+      setLoadingMessages(true);
+      setError(null);
+      try {
+        const history = await getChatHistory(threadId);
+        setMessages(normalizeHistoryMessages(history.messages));
+        setPendingInterrupt(history.interrupt);
+      } catch (reason) {
+        if (isUnauthorized(reason)) {
+          onSessionExpired();
+          return;
+        }
+        setError(reason instanceof Error ? reason.message : '会话历史加载失败');
+      } finally {
+        setLoadingMessages(false);
+      }
+    },
+    [onSessionExpired],
   );
 
-  const loadMessages = useCallback(async (threadId: string) => {
-    setLoadingMessages(true);
-    setError(null);
-    try {
-      const history = await getChatHistory(userId, threadId);
-      setMessages(normalizeHistoryMessages(history.messages));
-      setPendingInterrupt(history.interrupt);
-    } catch (reason) {
-      if (isUnauthorized(reason)) {
-        onSessionExpired();
-        return;
-      }
-      setError(reason instanceof Error ? reason.message : '会话历史加载失败');
-    } finally {
-      setLoadingMessages(false);
-    }
-  }, [onSessionExpired, userId]);
-
-  const openThread = useCallback(async (threadId: string) => {
-    setActiveThreadId(threadId);
-    await loadMessages(threadId);
-  }, [loadMessages]);
+  const openThread = useCallback(
+    async (threadId: string) => {
+      setActiveThreadId(threadId);
+      await loadMessages(threadId);
+    },
+    [loadMessages],
+  );
 
   const createThread = useCallback(async () => {
-    const thread = await createChatThread(userId);
+    const thread = await createChatThread();
     setThreads((current) => [thread, ...current]);
     setActiveThreadId(thread.id);
     setMessages([]);
     setPendingInterrupt(null);
     return thread;
-  }, [userId]);
+  }, []);
 
   async function startNewThread() {
     setError(null);
@@ -118,10 +130,8 @@ export function AdvisorPage({ session, onBack, onSessionExpired, onApplyProduct 
     if (!title) return;
     setError(null);
     try {
-      const updated = await renameChatThread(userId, renamingThread.id, title);
-      setThreads((current) =>
-        current.map((thread) => (thread.id === updated.id ? updated : thread)),
-      );
+      const updated = await renameChatThread(renamingThread.id, title);
+      setThreads((current) => current.map((thread) => (thread.id === updated.id ? updated : thread)));
       setRenamingThread(null);
       setRenameTitle('');
     } catch (reason) {
@@ -136,7 +146,7 @@ export function AdvisorPage({ session, onBack, onSessionExpired, onApplyProduct 
   async function deleteThread(threadId: string) {
     setError(null);
     try {
-      await deleteChatThread(userId, threadId);
+      await deleteChatThread(threadId);
       const nextThreads = threads.filter((thread) => thread.id !== threadId);
       setThreads(nextThreads);
       if (activeThreadId === threadId) {
@@ -161,10 +171,10 @@ export function AdvisorPage({ session, onBack, onSessionExpired, onApplyProduct 
       setLoadingThreads(true);
       setError(null);
       try {
-        const loaded = await listChatThreads(userId);
+        const loaded = await listChatThreads();
         if (ignore) return;
         if (loaded.length === 0) {
-          const thread = await createChatThread(userId);
+          const thread = await createChatThread();
           if (ignore) return;
           setThreads([thread]);
           setActiveThreadId(thread.id);
@@ -191,7 +201,7 @@ export function AdvisorPage({ session, onBack, onSessionExpired, onApplyProduct 
     return () => {
       ignore = true;
     };
-  }, [loadMessages, onSessionExpired, userId]);
+  }, [loadMessages, onSessionExpired]);
 
   useEffect(() => {
     bottomRef.current?.scrollIntoView({ behavior: 'smooth', block: 'end' });
@@ -207,7 +217,7 @@ export function AdvisorPage({ session, onBack, onSessionExpired, onApplyProduct 
     let ignore = false;
     async function refreshPlanItemStatuses() {
       try {
-        const plans = await Promise.all(planIds.map((planId) => getInsurancePlan(userId, planId)));
+        const plans = await Promise.all(planIds.map((planId) => getInsurancePlan(planId)));
         if (!ignore) setPlanItemStatuses(mergePlanItemStatuses(plans));
       } catch (reason) {
         if (ignore) return;
@@ -221,128 +231,104 @@ export function AdvisorPage({ session, onBack, onSessionExpired, onApplyProduct 
     return () => {
       ignore = true;
     };
-  }, [onSessionExpired, planIdsKey, userId]);
+  }, [onSessionExpired, planIdsKey]);
 
   async function sendMessage() {
     const content = input.trim();
-    if (!content || sending) return;
+    if (!content || sending || pendingInterrupt) return;
     setInput('');
-    setSending(true);
-    setError(null);
-    setPendingInterrupt(null);
-    try {
-      const threadId = activeThreadId ?? (await createThread()).id;
-      setMessages((current) => [
-        ...current,
-        { role: 'user', content },
-        { role: 'assistant', content: '' },
-      ]);
-      await streamChat(userId, threadId, { message: content }, {
-        onMessage: appendAssistantChunk,
-        onAdditionalInfo: appendAdditionalInfo,
-        onInterrupt: (interrupt) => {
-          setPendingInterrupt(interrupt);
-          removeEmptyAssistantMessage();
-        },
-      });
-      setThreads((current) =>
-        current.map((thread) =>
-          thread.id === threadId
-            ? { ...thread, title: thread.title === '保险咨询' ? content.slice(0, 20) : thread.title }
-            : thread,
-        ),
-      );
-    } catch (reason) {
-      if (isUnauthorized(reason)) {
-        onSessionExpired();
-        return;
-      }
-      setError(reason instanceof Error ? reason.message : '消息发送失败');
-      setMessages((current) => current.filter((item) => item.content !== ''));
-    } finally {
-      setSending(false);
-    }
+    await send({ message: content }, content);
   }
 
-  async function submitDecision(action: 'approve' | 'reject', reason?: string) {
-    if (!activeThreadId || sending) return;
-    const decision =
-      action === 'approve'
-        ? { action: 'approve' }
-        : { action: 'reject', reject_reason: reason?.trim() || '用户未填写原因' };
-    setPendingInterrupt(null);
+  async function submitDecision(action: PlanDecision['action'], reason?: string) {
+    if (!activeThreadId || !pendingInterrupt || sending) return;
+    const decision = {
+      action,
+      confirmation_id: pendingInterrupt.confirmation_id,
+      reject_reason: reason?.trim(),
+    };
+    await send({ decision }, action === 'approve' ? '确认保存保险方案' : '取消保存保险方案');
+  }
+
+  async function send(body: ChatInput, content: string) {
     setSending(true);
     setError(null);
-    setMessages((current) => [
-      ...current,
-      {
-        role: 'user',
-        content: action === 'approve' ? '确认保存保险方案' : '取消保存保险方案',
-      },
-      { role: 'assistant', content: '' },
-    ]);
+    let threadId = activeThreadId;
     try {
-      await streamChat(userId, activeThreadId, { decision }, {
-        onMessage: appendAssistantChunk,
-        onAdditionalInfo: appendAdditionalInfo,
+      threadId ??= (await createThread()).id;
+      setMessages((current) => [...current, { role: 'user', content }, { role: 'assistant', content: '' }]);
+      let nextInterrupt: PlanInterrupt | null = null;
+      await streamChat(threadId, body, {
+        onMessage: (chunk) => updateReply((reply) => ({ ...reply, content: reply.content + chunk })),
+        onAdditionalInfo: (raw) =>
+          updateReply((reply) => ({
+            ...reply,
+            additionalInfo: mergeAdditionalInfo(reply.additionalInfo, normalizeAdditionalInfo(raw)),
+          })),
         onInterrupt: (interrupt) => {
-          setPendingInterrupt(interrupt);
-          removeEmptyAssistantMessage();
+          nextInterrupt = interrupt;
         },
+      });
+      setPendingInterrupt(nextInterrupt);
+      if ('decision' in body) await loadMessages(threadId);
+      if (nextInterrupt) setMessages((current) => current.filter((item) => item.content));
+      setThreads((current) => {
+        const thread = current.find((item) => item.id === threadId);
+        if (!thread) return current;
+        return [
+          { ...thread, updated_at: new Date().toISOString() },
+          ...current.filter((item) => item.id !== threadId),
+        ];
       });
     } catch (reason) {
       if (isUnauthorized(reason)) {
         onSessionExpired();
         return;
       }
-      setError(reason instanceof Error ? reason.message : '操作提交失败');
-      removeEmptyAssistantMessage();
+      if (threadId) await loadMessages(threadId);
+      setError(reason instanceof Error ? reason.message : '对话未完成');
     } finally {
       setSending(false);
     }
   }
 
-  function appendAssistantChunk(chunk: string) {
-    setMessages((current) => {
-      const next = [...current];
-      const last = next[next.length - 1];
-      if (last?.role === 'assistant') {
-        next[next.length - 1] = { ...last, content: last.content + chunk };
-      }
-      return next;
-    });
-  }
-
-  function appendAdditionalInfo(raw: unknown) {
-    const info = normalizeAdditionalInfo(raw);
-    setMessages((current) => attachInfoToLastAssistantMessage(current, info));
-  }
-
-  function removeEmptyAssistantMessage() {
+  function updateReply(update: (reply: ChatMessage) => ChatMessage) {
     setMessages((current) => {
       const last = current[current.length - 1];
-      if (last?.role === 'assistant' && last.content === '') {
-        return current.slice(0, -1);
-      }
-      return current;
+      return [...current.slice(0, -1), update(last)];
     });
   }
+
+  const busy = sending || loadingMessages || loadingThreads;
 
   return (
     <div className="advisor-page">
       <header className="advisor-header">
         <div className="brand">
-          <span className="brand__mark"><SafetyCertificateOutlined /></span>
-          <span><strong>安心保</strong><small>智能顾问</small></span>
+          <span className="brand__mark">
+            <SafetyCertificateOutlined />
+          </span>
+          <span>
+            <strong>安心保</strong>
+            <small>智能顾问</small>
+          </span>
         </div>
         <div>
-          <span>{session.user.displayName || session.user.username}</span>
-          <Button icon={<ArrowLeftOutlined />} onClick={onBack}>返回商城</Button>
+          <span>{session.user.display_name || session.user.username}</span>
+          <Button icon={<ArrowLeftOutlined />} onClick={onBack}>
+            返回商城
+          </Button>
         </div>
       </header>
       <main className="advisor-workspace">
         <aside className="thread-panel">
-          <Button block type="primary" icon={<PlusOutlined />} onClick={() => void startNewThread()}>
+          <Button
+            block
+            type="primary"
+            disabled={busy}
+            icon={<PlusOutlined />}
+            onClick={() => void startNewThread()}
+          >
             新建咨询
           </Button>
           <div className="thread-list">
@@ -353,17 +339,18 @@ export function AdvisorPage({ session, onBack, onSessionExpired, onApplyProduct 
                 className={thread.id === activeThreadId ? 'thread-item is-active' : 'thread-item'}
                 key={thread.id}
               >
-                <button type="button" onClick={() => void openThread(thread.id)}>
+                <button type="button" disabled={busy} onClick={() => void openThread(thread.id)}>
                   <MessageOutlined />
                   <span className="thread-text">
                     <strong>{thread.title}</strong>
-                    <small>{formatThreadTime(thread.created_at)}</small>
+                    <small>{formatThreadTime(thread.updated_at)}</small>
                   </span>
                 </button>
                 <div className="thread-actions">
                   <Button
                     type="text"
                     size="small"
+                    disabled={busy}
                     icon={<EditOutlined />}
                     onClick={() => {
                       setRenamingThread(thread);
@@ -377,7 +364,7 @@ export function AdvisorPage({ session, onBack, onSessionExpired, onApplyProduct 
                     cancelText="取消"
                     onConfirm={() => void deleteThread(thread.id)}
                   >
-                    <Button type="text" danger size="small" icon={<DeleteOutlined />} />
+                    <Button type="text" disabled={busy} danger size="small" icon={<DeleteOutlined />} />
                   </Popconfirm>
                 </div>
               </div>
@@ -389,7 +376,9 @@ export function AdvisorPage({ session, onBack, onSessionExpired, onApplyProduct 
           {error ? <Alert className="chat-alert" type="error" showIcon message={error} /> : null}
           <div className="chat-scroll">
             {loadingMessages ? (
-              <div className="chat-loading"><Spin /></div>
+              <div className="chat-loading">
+                <Spin />
+              </div>
             ) : messages.length === 0 ? (
               <div className="chat-empty">
                 <CustomerServiceOutlined />
@@ -398,7 +387,10 @@ export function AdvisorPage({ session, onBack, onSessionExpired, onApplyProduct 
               </div>
             ) : (
               messages.map((message, index) => (
-                <div className={`chat-message chat-message--${message.role}`} key={`${message.role}-${index}`}>
+                <div
+                  className={`chat-message chat-message--${message.role}`}
+                  key={message.id ?? `${message.role}-${index}`}
+                >
                   <div>
                     {message.content ? (
                       <MessageContent
@@ -409,7 +401,9 @@ export function AdvisorPage({ session, onBack, onSessionExpired, onApplyProduct 
                           setSelectedSource({ source, answerContent })
                         }
                       />
-                    ) : '正在整理回复...'}
+                    ) : (
+                      '正在整理回复...'
+                    )}
                   </div>
                 </div>
               ))
@@ -423,8 +417,6 @@ export function AdvisorPage({ session, onBack, onSessionExpired, onApplyProduct 
                   setRejectReason('');
                   setRejectReasonOpen(true);
                 }}
-                onApplyProduct={onApplyProduct}
-                planItemStatuses={planItemStatuses}
               />
             ) : null}
             <div ref={bottomRef} />
@@ -434,7 +426,7 @@ export function AdvisorPage({ session, onBack, onSessionExpired, onApplyProduct 
               value={input}
               autoSize={{ minRows: 1, maxRows: 4 }}
               placeholder="描述你的保险需求，例如：30岁，有医保，预算每年3000元，想配置医疗险和重疾险"
-              disabled={sending}
+              disabled={busy || Boolean(pendingInterrupt)}
               onChange={(event) => setInput(event.target.value)}
               onPressEnter={(event) => {
                 if (!event.shiftKey) {
@@ -443,7 +435,13 @@ export function AdvisorPage({ session, onBack, onSessionExpired, onApplyProduct 
                 }
               }}
             />
-            <Button type="primary" icon={<SendOutlined />} loading={sending} onClick={() => void sendMessage()}>
+            <Button
+              type="primary"
+              icon={<SendOutlined />}
+              disabled={busy || Boolean(pendingInterrupt)}
+              loading={sending}
+              onClick={() => void sendMessage()}
+            >
               发送
             </Button>
           </div>
@@ -496,10 +494,7 @@ export function AdvisorPage({ session, onBack, onSessionExpired, onApplyProduct 
         onClose={() => setSelectedSource(null)}
       >
         {selectedSource ? (
-          <ClauseSourceDetail
-            answerContent={selectedSource.answerContent}
-            source={selectedSource.source}
-          />
+          <ClauseSourceDetail answerContent={selectedSource.answerContent} source={selectedSource.source} />
         ) : null}
       </Drawer>
     </div>
@@ -511,8 +506,6 @@ interface PlanInterruptCardProps {
   loading: boolean;
   onApprove: () => void;
   onReject: () => void;
-  onApplyProduct: (target: ApplyProductTarget) => void;
-  planItemStatuses: Record<string, ProductPlanStatus>;
 }
 
 function MessageContent({
@@ -567,8 +560,8 @@ function MessageContent({
 
 function extractClauseSources(info: AdditionalInfo[] | undefined): ClauseSource[] {
   return (info ?? [])
-    .filter((item): item is Extract<AdditionalInfo, { type: 'clause_sources' }> =>
-      item.type === 'clause_sources',
+    .filter(
+      (item): item is Extract<AdditionalInfo, { type: 'clause_sources' }> => item.type === 'clause_sources',
     )
     .flatMap((item) => item.sources);
 }
@@ -598,8 +591,8 @@ function ProductInfoPanel({
   onApplyProduct: (target: ApplyProductTarget) => void;
   planItemStatuses: Record<string, ProductPlanStatus>;
 }) {
-  const groups = (info ?? []).filter((item): item is Extract<AdditionalInfo, { type: 'products' }> =>
-    item.type === 'products',
+  const groups = (info ?? []).filter(
+    (item): item is Extract<AdditionalInfo, { type: 'products' }> => item.type === 'products',
   );
   if (groups.length === 0) return null;
   return (
@@ -640,31 +633,29 @@ function ProductInfoCard({
   const planId = textOf(product.plan_id).trim() || null;
   const itemId = textOf(product.id).trim() || null;
   const showApplyStatus = hasOwn(product, 'status') && hasOwn(product, 'plan_id') && status !== null;
-  const displayStatus = showApplyStatus
-    ? itemId ? planItemStatuses[itemId] ?? status : status
-    : null;
+  const displayStatus = showApplyStatus ? (itemId ? (planItemStatuses[itemId] ?? status) : status) : null;
   return (
     <article className="additional-product-card">
-      <ProductInfoImage
-        imageUrl={product.image_url}
-        name={name}
-        category={product.category}
-      />
+      <ProductInfoImage imageUrl={product.image_url} name={name} category={product.category} />
       <div className="additional-product-card__body">
-      <div className="additional-product-card__title">
-        <strong>{name}</strong>
-        {product.category ? <span>{formatCategoryLabel(product.category)}</span> : null}
-      </div>
-      {product.description ? <p>{textOf(product.description)}</p> : null}
-      {reason ? <p>{textOf(reason)}</p> : null}
-      {Array.isArray(product.highlights) && product.highlights.length ? (
-        <ul>
-          {product.highlights.slice(0, 3).map((highlight) => (
-            <li key={highlight}>{highlight}</li>
-          ))}
-        </ul>
-      ) : null}
-      {premium ? <small>预算参考：¥{textOf(premium)} / 年</small> : null}
+        <div className="additional-product-card__title">
+          <strong>{name}</strong>
+          {product.category ? <span>{formatCategoryLabel(product.category)}</span> : null}
+        </div>
+        {product.description ? <p>{textOf(product.description)}</p> : null}
+        {reason ? <p>{textOf(reason)}</p> : null}
+        {Array.isArray(product.highlights) && product.highlights.length ? (
+          <ul>
+            {product.highlights.slice(0, 3).map((highlight) => (
+              <li key={highlight}>{highlight}</li>
+            ))}
+          </ul>
+        ) : null}
+        {premium != null ? (
+          <small>
+            {product.annual_premium_budget == null ? '最低保费' : '年缴预算'}：¥{formatMoney(premium)} / 年
+          </small>
+        ) : null}
         {displayStatus ? (
           <ProductStatusAction
             productId={productId}
@@ -673,7 +664,7 @@ function ProductInfoCard({
             status={displayStatus}
             onApplyProduct={onApplyProduct}
           />
-      ) : null}
+        ) : null}
       </div>
     </article>
   );
@@ -708,8 +699,8 @@ function ProductInfoImage({
 }
 
 function PolicyInfoPanel({ info }: { info: AdditionalInfo[] | undefined }) {
-  const groups = (info ?? []).filter((item): item is Extract<AdditionalInfo, { type: 'policies' }> =>
-    item.type === 'policies',
+  const groups = (info ?? []).filter(
+    (item): item is Extract<AdditionalInfo, { type: 'policies' }> => item.type === 'policies',
   );
   if (groups.length === 0) return null;
   return (
@@ -728,86 +719,12 @@ function PolicyInfoPanel({ info }: { info: AdditionalInfo[] | undefined }) {
   );
 }
 
-function PolicyInfoCard({ policy }: { policy: AdditionalPolicy }) {
-  const productName = textOf(policy.product?.name ?? policy.policy_snapshot?.product_name ?? '保险产品');
-  const category = textOf(policy.product?.category ?? policy.policy_snapshot?.category);
-  const coverageAmount = policy.coverage_amount ?? policy.coverage_snapshot?.coverage_amount ?? policy.coverage_snapshot?.annual_limit;
-  return (
-    <article className="policy-card">
-      <div className="policy-card__top">
-        <div>
-          <strong>{productName}</strong>
-          {policy.policy_number ? <span>{textOf(policy.policy_number)}</span> : null}
-        </div>
-        <em className={`policy-status policy-status--${textOf(policy.status || 'active')}`}>
-          {formatPolicyStatus(policy.status)}
-        </em>
-      </div>
-      <dl>
-        {category ? <PolicyField label="险种" value={formatCategoryLabel(category)} /> : null}
-        <PolicyField label="被保人" value={textOf(policy.insured_name || '未提供')} />
-        {policy.insured_phone ? <PolicyField label="联系电话" value={textOf(policy.insured_phone)} /> : null}
-        <PolicyField label="保障期间" value={policyPeriod(policy)} />
-        {coverageAmount ? <PolicyField label="保额/限额" value={`¥${formatMoney(coverageAmount)}`} /> : null}
-        {policy.premium_amount ? <PolicyField label="保费" value={`¥${formatMoney(policy.premium_amount)} / 年`} /> : null}
-      </dl>
-    </article>
-  );
-}
-
-function PolicyField({ label, value }: { label: string; value: string }) {
-  return (
-    <div>
-      <dt>{label}</dt>
-      <dd>{value}</dd>
-    </div>
-  );
-}
-
-function policyPeriod(policy: AdditionalPolicy): string {
-  const start = formatDate(policy.effective_at);
-  const end = formatDate(policy.expires_at);
-  if (start && end) return `${start} 至 ${end}`;
-  return start || end || '未提供';
-}
-
-function formatDate(value: unknown): string {
-  const text = textOf(value);
-  return text ? text.slice(0, 10) : '';
-}
-
-function formatMoney(value: unknown): string {
-  const amount = Number(value);
-  return Number.isFinite(amount) ? amount.toLocaleString('zh-CN') : textOf(value);
-}
-
-function formatPolicyStatus(value: unknown): string {
-  switch (textOf(value)) {
-    case 'active':
-      return '生效中';
-    case 'pending':
-      return '待生效';
-    case 'expired':
-      return '已失效';
-    case 'terminated':
-      return '已终止';
-    default:
-      return textOf(value || '未知');
-  }
-}
-
 interface SelectedSource {
   source: ClauseSource;
   answerContent: string;
 }
 
-function ClauseSourceDetail({
-  source,
-  answerContent,
-}: {
-  source: ClauseSource;
-  answerContent: string;
-}) {
+function ClauseSourceDetail({ source, answerContent }: { source: ClauseSource; answerContent: string }) {
   const highlightedBlocks = buildHighlightedBlocks(answerContent, source);
   return (
     <div className="clause-source-detail">
@@ -943,16 +860,8 @@ const STOP_WORDS = new Set([
   '保障',
 ]);
 
-function PlanInterruptCard({
-  interrupt,
-  loading,
-  onApprove,
-  onReject,
-  onApplyProduct,
-  planItemStatuses,
-}: PlanInterruptCardProps) {
-  const items = extractPlanItems(interrupt.plan);
-  const planId = planIdOf(interrupt.plan);
+function PlanInterruptCard({ interrupt, loading, onApprove, onReject }: PlanInterruptCardProps) {
+  const { plan } = interrupt;
   return (
     <div className="plan-interrupt">
       <div className="plan-interrupt__header">
@@ -962,43 +871,19 @@ function PlanInterruptCard({
         </div>
         <SafetyCertificateOutlined />
       </div>
-      <PlanSummary plan={interrupt.plan} itemCount={items.length} />
-      {items.length ? (
-        <div className="plan-items">
-          {items.map((item, index) => {
-            const status = productPlanStatus(item.status);
-            const productId = productIdOf(item);
-            const itemPlanId = textOf(item.plan_id).trim() || planId;
-            const itemId = textOf(item.id).trim() || null;
-            const displayStatus = itemId ? planItemStatuses[itemId] ?? status : status;
-            return (
-              <div className="plan-item" key={textOf(item.id ?? item.product_id ?? index)}>
-              <div className="plan-item__top">
-                <strong>{textOf(item.name ?? item.product_name ?? `产品 ${index + 1}`)}</strong>
-                <span>{formatCategoryLabel(item.category ?? item.insurance_category)}</span>
-              </div>
-              {item.annual_premium_budget ? (
-                <small>预算参考：¥{textOf(item.annual_premium_budget)} / 年</small>
-              ) : null}
-              {item.recommendation_reason || item.reason ? (
-                <p>{textOf(item.recommendation_reason ?? item.reason)}</p>
-              ) : null}
-              {displayStatus ? (
-                <ProductStatusAction
-                  productId={productId}
-                  planId={itemPlanId}
-                  itemId={itemId}
-                  status={displayStatus}
-                  onApplyProduct={onApplyProduct}
-                />
-              ) : null}
-              </div>
-            );
-          })}
-        </div>
-      ) : (
-        <pre>{JSON.stringify(interrupt.plan, null, 2)}</pre>
-      )}
+      <PlanSummary plan={plan} />
+      <div className="plan-items">
+        {plan.items.map((item) => (
+          <div className="plan-item" key={item.product_id}>
+            <div className="plan-item__top">
+              <strong>{item.product_name}</strong>
+              <span>{formatCategoryLabel(item.category)}</span>
+            </div>
+            <small>年缴预算：¥{formatMoney(item.annual_premium_budget)}</small>
+            <p>{item.recommendation_reason}</p>
+          </div>
+        ))}
+      </div>
       <div className="plan-actions">
         <Button
           type="primary"
@@ -1022,17 +907,16 @@ function PlanInterruptCard({
   );
 }
 
-type ProductPlanStatus = 'uninsured' | 'applying' | 'insured';
+type ProductPlanStatus = PlanItem['status'];
 
 const PRODUCT_STATUS_LABELS: Record<ProductPlanStatus, string> = {
   uninsured: '未投保',
-  applying: '投保中',
   insured: '已投保',
 };
 
 function productPlanStatus(value: unknown): ProductPlanStatus | null {
   const status = textOf(value).toLowerCase();
-  if (status === 'uninsured' || status === 'applying' || status === 'insured') return status;
+  if (status === 'uninsured' || status === 'insured') return status;
   return null;
 }
 
@@ -1041,13 +925,7 @@ function productIdOf(record: Record<string, unknown>): string | null {
   return productId || null;
 }
 
-function planIdOf(plan: unknown): string | null {
-  if (!plan || typeof plan !== 'object') return null;
-  const planId = textOf((plan as Record<string, unknown>).id).trim();
-  return planId || null;
-}
-
-function collectPlanIds(messages: ChatMessage[], interrupt: PlanInterrupt | null): string[] {
+function collectPlanIds(messages: ChatMessage[]): string[] {
   const planIds = new Set<string>();
   messages.forEach((message) => {
     (message.additionalInfo ?? []).forEach((info) => {
@@ -1057,22 +935,16 @@ function collectPlanIds(messages: ChatMessage[], interrupt: PlanInterrupt | null
       });
     });
   });
-  if (interrupt) {
-    addPlanId(planIds, planIdOf(interrupt.plan));
-    extractPlanItems(interrupt.plan).forEach((item) => addPlanId(planIds, item.plan_id));
-  }
   return Array.from(planIds).sort();
 }
 
-function mergePlanItemStatuses(plans: unknown[]): Record<string, ProductPlanStatus> {
+function mergePlanItemStatuses(plans: Plan[]): Record<string, ProductPlanStatus> {
   const statuses: Record<string, ProductPlanStatus> = {};
-  plans.forEach((plan) => {
-    extractPlanItems(plan).forEach((item) => {
-      const itemId = textOf(item.id).trim();
-      const status = productPlanStatus(item.status);
-      if (itemId && status) statuses[itemId] = status;
-    });
-  });
+  for (const plan of plans) {
+    for (const item of plan.items) {
+      statuses[item.id] = item.status;
+    }
+  }
   return statuses;
 }
 
@@ -1097,9 +969,7 @@ function ProductStatusAction({
   const canApply = status !== 'insured' && productId !== null && planId !== null && itemId !== null;
   return (
     <div className="product-status-row">
-      <span className={`product-status product-status--${status}`}>
-        {PRODUCT_STATUS_LABELS[status]}
-      </span>
+      <span className={`product-status product-status--${status}`}>{PRODUCT_STATUS_LABELS[status]}</span>
       {status === 'insured' ? (
         <span className="product-status-note">已完成投保</span>
       ) : (
@@ -1112,35 +982,30 @@ function ProductStatusAction({
             if (productId && planId && itemId) onApplyProduct({ productId, planId, itemId });
           }}
         >
-          {status === 'uninsured' ? '去投保' : '继续投保'}
+          去投保
         </Button>
       )}
     </div>
   );
 }
 
-function PlanSummary({ plan, itemCount }: { plan: unknown; itemCount: number }) {
-  if (!plan || typeof plan !== 'object') return null;
-  const record = plan as Record<string, unknown>;
-  const name = record.name ?? record.plan_name ?? record.title;
-  const summary = record.summary ?? record.budget_note ?? record.recommendation_reason;
-  const budget = record.annual_premium_budget;
-  if (!name && !summary && !budget && itemCount === 0) return null;
+function PlanSummary({ plan }: { plan: PlanPreview }) {
+  const summary = plan.summary ?? plan.budget_note;
   return (
     <div className="plan-summary">
       <div>
-        {name ? <strong>{textOf(name)}</strong> : null}
-        {summary ? <p>{textOf(summary)}</p> : null}
+        <strong>{plan.plan_name}</strong>
+        {summary ? <p>{summary}</p> : null}
       </div>
       <dl>
         <div>
           <dt>产品数</dt>
-          <dd>{itemCount}</dd>
+          <dd>{plan.items.length}</dd>
         </div>
-        {budget ? (
+        {plan.annual_premium_budget ? (
           <div>
             <dt>预算参考</dt>
-            <dd>¥{textOf(budget)} / 年</dd>
+            <dd>¥{plan.annual_premium_budget} / 年</dd>
           </div>
         ) : null}
       </dl>
@@ -1148,36 +1013,17 @@ function PlanSummary({ plan, itemCount }: { plan: unknown; itemCount: number }) 
   );
 }
 
-function extractPlanItems(plan: unknown): Array<Record<string, unknown>> {
-  if (!plan || typeof plan !== 'object') return [];
-  const record = plan as Record<string, unknown>;
-  const rawItems = record.items ?? record.plan_items ?? record.products;
-  return Array.isArray(rawItems)
-    ? rawItems.filter((item): item is Record<string, unknown> =>
-        Boolean(item) && typeof item === 'object',
-      )
-    : [];
-}
-
-function textOf(value: unknown): string {
-  if (value === null || value === undefined) return '';
-  return typeof value === 'string' ? value : String(value);
-}
-
 function hasOwn(record: Record<string, unknown>, key: string): boolean {
   return Object.prototype.hasOwnProperty.call(record, key);
 }
 
-function normalizeHistoryMessages(messages: ChatMessage[]): ChatMessage[] {
+function normalizeHistoryMessages(messages: HistoryMessage[]): ChatMessage[] {
   return messages.map((message) => ({
+    id: message.id,
     role: message.role,
     content: message.content,
     additionalInfo: normalizeAdditionalInfo(message.additional_info),
   }));
-}
-
-function isUnauthorized(reason: unknown): boolean {
-  return reason instanceof ApiError && reason.status === 401;
 }
 
 function formatThreadTime(value: string): string {
