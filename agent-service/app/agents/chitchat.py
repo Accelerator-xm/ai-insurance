@@ -1,10 +1,9 @@
-from langchain.chat_models import init_chat_model
 from langchain_core.messages import AIMessage, SystemMessage
-from langgraph.constants import START, END
 from langgraph.graph import StateGraph
 
-from app.core.config import settings
 from app.core.logging import get_logger
+from app.infra.llm import init_llm
+
 from .schemas import InsuranceAgentState
 
 logger = get_logger(__name__)
@@ -33,14 +32,7 @@ class ChitChatWorkflow:
     """闲聊智能体"""
 
     def __init__(self):
-        self.model = init_chat_model(
-            settings.llm.dashscope_name,
-            model_provider="openai",
-            api_key=settings.llm.dashscope_api_key,
-            base_url=settings.llm.dashscope_base_url,
-            extra_body={"thinking": {"type": "disabled"}},
-        )
-
+        self.model = init_llm()
 
     def chitchat(self, state: ChitchatState):
 

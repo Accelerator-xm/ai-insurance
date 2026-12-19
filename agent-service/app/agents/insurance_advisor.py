@@ -1,8 +1,7 @@
 from langchain.agents import create_agent
-from langchain.chat_models import init_chat_model
 from langgraph.graph.state import CompiledStateGraph
 
-from app.core.config import settings
+from app.infra.llm import init_llm
 
 from .context import InsuranceAgentContext
 from .tools import query_candidate_products, retrieve_insurance_clause, save_insurance_plan
@@ -21,15 +20,8 @@ SYSTEM_PROMPT = """
 
 def build_advisor(prompt: str, tools: list) -> CompiledStateGraph:
     """保险顾问agent"""
-    model = init_chat_model(
-        settings.llm.dashscope_name,
-        model_provider="openai",
-        api_key=settings.llm.dashscope_api_key,
-        base_url=settings.llm.dashscope_base_url,
-        extra_body={"thinking": {"type": "disabled"}},
-    )
     return create_agent(
-        model=model,
+        model=init_llm(),
         tools=tools,
         system_prompt=prompt,
         context_schema=InsuranceAgentContext,

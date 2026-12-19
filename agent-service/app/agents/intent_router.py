@@ -1,11 +1,10 @@
 import re
 from typing import Literal
 
-from langchain.chat_models import init_chat_model
-from langchain_core.messages import SystemMessage, HumanMessage
+from langchain_core.messages import HumanMessage, SystemMessage
 
-from app.core.config import settings
 from app.core.logging import get_logger
+from app.infra.llm import init_llm
 
 from .schemas import RouteResult
 
@@ -28,13 +27,7 @@ class IntentRouter:
     def __init__(self):
         # 初始化模型
         # 意图识别可以用本地小模型
-        model = init_chat_model(
-            settings.llm.dashscope_name,
-            model_provider="openai",
-            api_key=settings.llm.dashscope_api_key,
-            base_url=settings.llm.dashscope_base_url,
-            extra_body={"thinking": {"type": "disabled"}},
-        )
+        model = init_llm()
 
         # 给模型绑定结构化输出，让模型按照要求输出路由结果
         # nostream标记：不在前端展示这个输出
