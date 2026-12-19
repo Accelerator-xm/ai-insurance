@@ -39,6 +39,7 @@ class ChatThreadRepository:
         stmt = select(ChatThread).where(ChatThread.id == thread_id, ChatThread.user_id == user_id)
         if lock:
             # 加行锁
+            # 避免多个 Agent 请求同时操作同一个会话状态。
             stmt = stmt.with_for_update(nowait=True)
         try:
             thread = await self.session.scalar(stmt)

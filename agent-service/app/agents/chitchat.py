@@ -30,6 +30,7 @@ class ChitchatState(InsuranceAgentState):
 MAX_COUNT = 2   # 最大闲聊轮次
 
 class ChitChatWorkflow:
+    """闲聊智能体"""
 
     def __init__(self):
         self.model = init_chat_model(

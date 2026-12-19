@@ -70,10 +70,16 @@ class InsurancePlanService:
             raise ApplicationError(409, "ITEM_INSURED", "不能删除或替换已投保产品")
 
     async def preview(self, user_id: int, request: InsurancePlanCreate) -> tuple[InsurancePlanPreview, str]:
-        """生成待确认的方案和版本号，确认前不写入数据库"""
+        """
+        生成方案预览：
+        智能体工具使用接口，生成待确认的方案和版本号，确认前不写入数据库
+        """
+        # 校验产品
         products = await self.validate_products(request)
+        # 获取当前方案
         current = await self.repository.find(user_id)
         self.check_insured(current, products)
+        # 生成草稿预览
         draft = InsurancePlanPreview(
             **request.model_dump(exclude={"items"}),
             annual_premium_budget=request.budget,
@@ -82,6 +88,7 @@ class InsurancePlanService:
                 for item in request.items
             ],
         )
+        # 返回待确认方案和版本号
         return draft, self.revision(current)
 
     @staticmethod

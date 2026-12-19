@@ -6,7 +6,9 @@ from langchain_core.messages import SystemMessage, HumanMessage
 
 from app.core.config import settings
 from app.core.logging import get_logger
+
 from .schemas import RouteResult
+
 logger = get_logger(__name__)
 
 
@@ -15,16 +17,15 @@ SYSTEM_PROMPT = """
 
 intent只能从以下选项中选择：
 - recommendation_plan：保险产品咨询、产品条款、保险推荐、方案管理和投保咨询
-- claim：报案、理赔责任、理赔材料、理赔流程和理赔进度
+- claim：报案、理赔责任、理赔材料、理赔流程、理赔进度、款项到账和本人保单查询
 - human_handoff：投诉、高风险问题或用户明确要求人工服务
 - chitchat：与保险业务无关的普通聊天
 - fallback：无法判断用户意图
 """.strip()
 
 class IntentRouter:
-
+    """意图识别智能体"""
     def __init__(self):
-        
         # 初始化模型
         # 意图识别可以用本地小模型
         model = init_chat_model(
@@ -36,15 +37,17 @@ class IntentRouter:
         )
 
         # 给模型绑定结构化输出，让模型按照要求输出路由结果
+        # nostream标记：不在前端展示这个输出
+        # 意图分类属于 Agent 内部执行逻辑，用户不需要看到类似下面的输出
         self.route_model = model.with_structured_output(RouteResult).with_config({
             "tags": ["nostream"]
         })
 
     def route(
         self,
-        query: str, # 用户本轮的提问
-        context: str    # 历史对话的上下文（上一轮的工作流名字、上一轮AI回复的消息）
-    ) -> RouteResult:
+        query: str,  # 用户本轮的提问
+        context: str,  # 历史对话的上下文（上一轮的工作流名字、上一轮AI回复的消息）
+    ) -> RouteResult | str:
         try:
             # 1.寒暄识别（基于规则，正则表达式匹配）
             intent = match_social_intent(query)
@@ -58,6 +61,7 @@ class IntentRouter:
                 HumanMessage(content=f"用户问题:{query}\n 历史上下文：{context}\n")
             ])
         except Exception:
+            logger.exception("意图识别失败")
             # 兜底方案，意图识别失败了，返回固定回复
             result = RouteResult(intent="fallback", reason="意图识别出现异常")
 
@@ -66,6 +70,11 @@ class IntentRouter:
 
 
 # 基于规则的识别是否为寒暄
+# 为什么简单寒暄不用大模型：
+# - 不浪费模型调用。
+# - 降低 Token 成本。
+# - 减少响应延迟。
+# - 固定回复更加稳定
 
 # 寒暄类型枚举
 SocialIntent = Literal["greeting", "thanks", "goodbye"]
@@ -114,11 +123,11 @@ def match_social_intent(message: str) -> SocialIntent | None:
             return intent
     return None
 
-def response_by_social_intent(intent: SocialIntent):
+
+def response_by_social_intent(intent: SocialIntent) -> str:
     """根据规则识别出的意图返回固定回复"""
 
-    return SOCIAL_RESPONSES.get(intent)
-
+    return SOCIAL_RESPONSES[intent]
 
 
 # 创建好对象，方便对方使用
