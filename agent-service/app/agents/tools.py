@@ -15,22 +15,24 @@ from app.rag import get_retriever
 from .context import InsuranceAgentContext
 from .events import publish
 
+
 # 返回格式：
 # content	提供给语言模型处理的工具结果
 # artifact	提供给程序使用的结构化附加数据，可以作为 ToolMessage 的 artifact 保存到状态中，用于构建前端产品卡片
-@tool(response_format="content_and_artifact")
+@tool(response_format="content_and_artifact", parse_docstring=True)
 async def query_candidate_products(
     categories: list[str],
     premium_min: Decimal | None = None,
-    limit_per_category: int = 5
+    limit_per_category: int = 5,
 ):
     """
-    根据险种和保费条件查询可用于推荐的候选保险产品。当用户咨询具体保险产品或需要保险产品推荐时使用。
+    用户咨询或需要推荐保险产品时，按险种和最低保费筛选在售产品。
+    返回的产品 ID 可用于检索条款和生成方案。最低保费仅供筛选，不能当作个人报价。
 
     Args:
-        categories: 产品分类列表，可选值为 medical、critical_illness、life、accident。
-        premium_min: 最低保费上限，可选参数，只返回最低保费小于该值的产品。
-        limit_per_category: 每个险种最多返回的产品数量，可选参数，默认5。
+        categories: 险种列表，可选 medical（医疗险）、critical_illness（重疾险）、life（寿险）、accident（意外险）。
+        premium_min: 只返回最低保费严格低于该金额（元）的产品，省略时不限保费。
+        limit_per_category: 每个险种最多返回的产品数，默认 5，按最低保费从低到高排列。
     """
 
     async with AsyncSessionFactory() as session:
@@ -44,14 +46,22 @@ async def query_candidate_products(
     return cards, publish({"candidate_products": cards})
 
 
-@tool(response_format="content_and_artifact")
+@tool(response_format="content_and_artifact", parse_docstring=True)
 async def retrieve_insurance_clause(
     query: str,
     product_id: int,
     runtime: ToolRuntime[InsuranceAgentContext],
     k: int = 3,
 ):
-    """按产品 ID 查询指定问题的条款原文，返回 k 条依据和对应引用 ID。"""
+    """
+    用户询问保障范围、免责条款、等待期或赔付条件时，检索指定产品的条款原文。
+    回答时标注本轮返回的引用编号，如 [ref-001]。依据不足时应明确告知用户。
+
+    Args:
+        query: 需要核实的具体问题，例如“住院医疗的免赔额是多少”。
+        product_id: 候选产品的 id 或保单中的 product_id。
+        k: 检索的子片段数量，默认 3。合并同一段落下的片段后，返回的条款数可能更少。
+    """
     chunks = await get_retriever().retrieve(query, k, product_id)
     if not chunks:
         return "未检索到该产品的相关条款，请明确告知用户依据不足。", None
@@ -78,12 +88,20 @@ async def retrieve_insurance_clause(
 
 
 # return_direct=True：返回后直接结束智能体流程
-@tool(return_direct=True, response_format="content_and_artifact")
+@tool(return_direct=True, response_format="content_and_artifact", parse_docstring=True)
 async def save_insurance_plan(
     plan: InsurancePlanCreate,
-    runtime: ToolRuntime[InsuranceAgentContext]
+    runtime: ToolRuntime[InsuranceAgentContext],
 ):
-    """提交组合方案供用户确认。仅使用已查到的产品，填写画像、推荐理由及各项年缴预算，单独调用。"""
+    """
+    生成或调整保险方案时，单独调用此工具提交预览，等待用户确认。
+    先明确被保人情况、保障需求和预算，仅使用 query_candidate_products 返回的产品。
+    用户同意后才会尝试保存为当前方案，拒绝则不保存。以工具返回的结果为准。
+
+    Args:
+        plan: 完整方案，包含名称、摘要、被保人画像、预算说明和产品列表。
+            每款产品都需填写推荐理由和年缴预算，调整方案时须保留已投保的产品。
+    """
     # 该工具涉及到中断人工确认操作，只允许单工具调用
     messages = runtime.state["messages"]
     if len(messages[-1].tool_calls) != 1:

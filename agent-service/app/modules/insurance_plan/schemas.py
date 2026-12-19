@@ -9,13 +9,15 @@ from app.modules.product.schemas import ProductResponse
 
 
 class InsurancePlanItemCreate(BaseSchema):
-    """添加产品请求"""
+    """保险方案中的推荐产品"""
 
-    product_id: int
-    category: str
-    priority: int = Field(default=1, ge=1)
-    recommendation_reason: str | None = None
-    annual_premium_budget: Decimal | None = Field(default=None, ge=0, max_digits=14, decimal_places=2)
+    product_id: int = Field(description="候选产品的 id")
+    category: str = Field(description="与候选产品 category 一致的险种代码")
+    priority: int = Field(default=1, ge=1, description="推荐优先级，1 为最高")
+    recommendation_reason: str | None = Field(default=None, description="结合被保人保障需求说明推荐理由")
+    annual_premium_budget: Decimal | None = Field(
+        default=None, ge=0, max_digits=14, decimal_places=2, description="为该产品分配的年缴保费预算（元）"
+    )
 
     @field_serializer("annual_premium_budget", when_used="json-unless-none")
     def format_budget(self, value: Decimal) -> str:
@@ -28,11 +30,15 @@ class InsurancePlanCreate(BaseSchema):
 
     model_config = ConfigDict(str_strip_whitespace=True)
 
-    plan_name: str = Field(min_length=1, max_length=120)
-    summary: str | None = None
-    budget_note: str | None = None
-    insured_profile: dict = Field(default_factory=dict)
-    items: list[InsurancePlanItemCreate] = Field(min_length=1)
+    plan_name: str = Field(min_length=1, max_length=120, description="保险方案名称")
+    summary: str | None = Field(default=None, description="方案的保障重点和产品搭配思路")
+    budget_note: str | None = Field(default=None, description="各险种的预算分配及其与用户总预算的关系")
+    insured_profile: dict = Field(
+        default_factory=dict, description="用户提供的被保人年龄、职业、已有保障和保障需求"
+    )
+    items: list[InsurancePlanItemCreate] = Field(
+        min_length=1, description="推荐产品列表，同一产品只能出现一次"
+    )
 
     @property
     def budget(self) -> Decimal:
