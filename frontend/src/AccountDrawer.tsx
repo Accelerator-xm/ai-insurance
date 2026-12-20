@@ -158,7 +158,12 @@ export function AccountDrawer({ initialTab, onClose, onSessionExpired, onApplyPr
   ];
 
   return (
-    <Drawer open title="我的保障" width={640} onClose={onClose}>
+    <Drawer
+      open
+      title={account ? `我的保障 · ${account.user.display_name || account.user.username}` : '我的保障'}
+      width={640}
+      onClose={onClose}
+    >
       {error && <Alert type="error" message={error} />}
       {!account && !error && <Spin />}
       {tabs && <Tabs defaultActiveKey={initialTab} items={tabs} />}

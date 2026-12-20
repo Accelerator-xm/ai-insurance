@@ -12,12 +12,16 @@ class RegisterRequest(LoginRequest):
     email: str
 
 
-class UserResponse(BaseSchema):
-    """用户响应"""
+class UserProfile(BaseSchema):
+    """我的保障页面展示的用户资料"""
     id: int
     username: str
-    email: str
     display_name: str | None
+
+
+class UserResponse(UserProfile):
+    """用户响应"""
+    email: str
 
 
 class AuthResponse(BaseSchema):

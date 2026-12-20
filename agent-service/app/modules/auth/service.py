@@ -7,15 +7,17 @@ from secrets import token_urlsafe
 import jwt
 from pwdlib import PasswordHash
 from pwdlib.exceptions import UnknownHashError
+from pydantic import TypeAdapter
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.config import settings
 from app.core.exceptions import ApplicationError
+from app.infra.cache import get_cache, set_cache
 
 from .models import RefreshToken, User
 from .repository import AuthRepository
-from .schemas import AuthResponse, LoginRequest, RegisterRequest, UserResponse
+from .schemas import AuthResponse, LoginRequest, RegisterRequest, UserProfile, UserResponse
 
 # 密码哈希工具，默认使用 argon2
 # 其他算法
@@ -23,6 +25,7 @@ from .schemas import AuthResponse, LoginRequest, RegisterRequest, UserResponse
 # - argon2id：目前密码哈希竞赛冠军，安全性更高
 # - sha256 + 自己加盐：不推荐，容易写 bug，而且是快哈希
 passwords = PasswordHash.recommended()
+user_profile = TypeAdapter(UserProfile)
 
 
 def token_hash(token: str) -> str:
@@ -49,10 +52,23 @@ class AuthService:
         except (jwt.InvalidTokenError, ValueError, TypeError) as exc:
             raise ApplicationError(401, "UNAUTHORIZED", "无效或已过期的访问令牌") from exc
 
-        user = await self.repository.find_by_id(user_id)
-        if not user or user.status != "active":
+        if not await self.repository.is_active(user_id):
             raise ApplicationError(401, "UNAUTHORIZED", "用户不存在或已停用")
-        return user.id
+        return user_id
+
+    async def get_profile(self, user_id: int) -> UserProfile:
+        """只缓存展示资料，账号状态仍由鉴权实时检查。"""
+        key = f"insurance:user:{user_id}:profile"
+        cached = await get_cache(key, user_profile)
+        if cached is not None:
+            return cached
+
+        user = await self.repository.find_by_id(user_id)
+        if not user:
+            raise ApplicationError(404, "USER_NOT_FOUND", "用户不存在")
+        profile = UserProfile.model_validate(user)
+        await set_cache(key, user_profile.dump_json(profile))
+        return profile
 
     async def register(self, request: RegisterRequest) -> tuple[AuthResponse, str]:
         """注册"""

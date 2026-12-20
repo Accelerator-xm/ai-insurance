@@ -19,8 +19,9 @@ logger = get_logger(__name__)
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     logger.info(f"【{settings.app.name}】应用启动中...")
+    from app.infra.cache import redis_client
+    from app.infra.checkpointer import close_checkpointer, init_checkpointer
     from app.infra.database import check_database, close_database
-    from app.infra.checkpointer import init_checkpointer, close_checkpointer
     from app.rag import close_rag
 
     try:
@@ -33,8 +34,9 @@ async def lifespan(app: FastAPI):
         yield
     finally:
         logger.info("应用关闭中... ")
-        # 4.关闭rag
+        # 4.关闭 RAG 和 Redis 连接
         close_rag()
+        await redis_client.aclose()
         # 5.关闭数据库连接池
         await close_database()
         # 6.关闭Checkpointer连接池
@@ -84,6 +86,7 @@ from app.modules.order.router import router as order_router
 from app.modules.policy.router import router as policy_router
 from app.modules.pricing.router import router as pricing_router
 from app.modules.product.router import router as product_router
+
 app.include_router(auth_router)
 app.include_router(product_router)
 app.include_router(pricing_router)

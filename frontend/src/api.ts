@@ -17,6 +17,7 @@ import type {
   PricingTemplate,
   Product,
   Quote,
+  UserProfile,
 } from './types';
 
 export const API_BASE = '/api/v1';
@@ -39,7 +40,7 @@ export function isUnauthorized(reason: unknown): boolean {
 let refreshing: Promise<AuthSession> | null = null;
 
 async function fetchApi(path: string, init?: RequestInit): Promise<Response> {
-  const session = path.startsWith('/auth/') ? null : readSession();
+  const session = path.startsWith('/auth/') && path !== '/auth/me' ? null : readSession();
   const send = (token?: string) =>
     fetch(`${API_BASE}${path}`, {
       ...init,
@@ -185,13 +186,14 @@ export async function streamChat(threadId: string, input: ChatInput, handlers: C
 }
 
 export async function getAccount(): Promise<Account> {
-  const [plans, policies, claims, orders] = await Promise.all([
+  const [user, plans, policies, claims, orders] = await Promise.all([
+    request<UserProfile>('/auth/me'),
     request<ListResponse<Plan>>('/insurance-plans'),
     request<ListResponse<Policy>>('/policies?status=all'),
     request<ListResponse<Claim>>('/claims'),
     request<ListResponse<Order>>('/orders'),
   ]);
-  return { plans: plans.items, policies: policies.items, claims: claims.items, orders: orders.items };
+  return { user, plans: plans.items, policies: policies.items, claims: claims.items, orders: orders.items };
 }
 
 export function getClaimGuide(policyId: string) {

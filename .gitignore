@@ -62,6 +62,7 @@ Desktop.ini
 
 # 学习笔记
 notebooks/
-docs/
+/docs/*
+!/docs/demo/
 extend.md
 CODE_GUIDE.md

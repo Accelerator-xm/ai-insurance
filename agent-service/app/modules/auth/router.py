@@ -8,7 +8,7 @@ from app.core.config import settings
 from app.core.exceptions import ApplicationError
 from app.infra.database import AsyncSessionFactory, get_session
 
-from .schemas import AuthResponse, LoginRequest, LogoutResponse, RegisterRequest
+from .schemas import AuthResponse, LoginRequest, LogoutResponse, RegisterRequest, UserProfile
 from .service import AuthService
 
 router = APIRouter(prefix="/api/v1/auth", tags=["用户认证"])
@@ -61,6 +61,12 @@ def set_cookie(response: Response, result: tuple[AuthResponse, str]) -> AuthResp
     )
     # 响应体
     return auth
+
+
+@router.get("/me", response_model=UserProfile)
+async def get_profile(user_id: CurrentUser, service: AuthService = Depends(get_service)):
+    """获取当前登录用户的展示资料"""
+    return await service.get_profile(user_id)
 
 
 @router.post("/register", response_model=AuthResponse)

@@ -1,6 +1,17 @@
 # 本地 Docker 部署
 
-本目录启动 PostgreSQL、etcd、对象存储、Milvus 和 Attu，不包含前端和 Agent 服务。
+本目录启动 PostgreSQL、Redis、etcd、对象存储、Milvus 和 Attu。前后端按[本地运行说明](../README.md#本地运行)单独启动。
+
+## 仅启动商城依赖
+
+在 `deploy` 目录运行以下命令。已有 PostgreSQL 时，可只启动 `redis`。
+
+```bash
+docker compose up -d postgres redis
+docker compose exec redis redis-cli PING
+```
+
+Redis 默认只绑定本机，返回 `PONG` 表示连接正常。若端口占用，可用 `REDIS_PORT=6380 docker compose up -d redis`，同时将后端 `agent-service/.env` 中的 `REDIS_PORT` 改为 `6380`。查看[缓存键和验证步骤](../docs/demo/README.md#验证-redis-缓存)。
 
 ## 镜像拉取失败
 
@@ -49,6 +60,7 @@ Compose 的 `ports` 已将以下容器端口发布到宿主环境，Windows 端�
 | 服务 | 默认本机地址 | 用途 |
 | --- | --- | --- |
 | PostgreSQL | `localhost:5432` | 数据库客户端、后端连接 |
+| Redis | `127.0.0.1:6379` | 商城列表、产品详情和用户展示资料 |
 | MinIO / Silo | `http://localhost:9000` | S3 接口 |
 | 对象存储控制台 | `http://localhost:9001` | 浏览器管理界面 |
 | Milvus | `localhost:19530` | SDK 连接 |

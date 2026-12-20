@@ -1,7 +1,7 @@
 from pathlib import Path
 from secrets import token_urlsafe
 
-from pydantic import Field, computed_field, PostgresDsn
+from pydantic import Field, PostgresDsn, computed_field
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 # 以当前文件为基准，找向上2级的父目录，也就是项目的根目录
@@ -71,6 +71,12 @@ class DatabaseSettings(EnvSettings):
         # 自动拼接URL路径
         return self.build_url("postgresql")
 
+class RedisSettings(EnvSettings):
+    """Redis 缓存配置"""
+    host: str = Field(alias="REDIS_HOST", default="127.0.0.1")
+    port: int = Field(alias="REDIS_PORT", default=6379)
+    db: int = Field(alias="REDIS_DB", default=0)
+
 class LLMSettings(EnvSettings):
     """模型相关配置"""
     api_key: str = Field(alias="DEEPSEEK_API_KEY", default="")
@@ -100,6 +106,7 @@ class Settings(BaseSettings):
     app: AppSettings = Field(default_factory=AppSettings)
     auth: AuthSettings = Field(default_factory=AuthSettings)
     db: DatabaseSettings = Field(default_factory=DatabaseSettings)
+    redis: RedisSettings = Field(default_factory=RedisSettings)
     llm: LLMSettings = Field(default_factory=LLMSettings)
     logging: LoggingSettings = Field(default_factory=LoggingSettings)
     rag: RAGSettings = Field(default_factory=RAGSettings)

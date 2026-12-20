@@ -14,6 +14,11 @@ class AuthRepository:
     def add_refresh_token(self, token: RefreshToken):
         self.session.add(token)
 
+    async def is_active(self, user_id: int) -> bool:
+        """鉴权只查询有效账号 ID。"""
+        stmt = select(User.id).where(User.id == user_id, User.status == "active")
+        return await self.session.scalar(stmt) is not None
+
     async def find_by_id(self, user_id: int) -> User | None:
         return await self.session.get(User, user_id)
 

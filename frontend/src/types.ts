@@ -25,11 +25,14 @@ export interface Product {
   status: string;
 }
 
-export interface UserSummary {
+export interface UserProfile {
   id: number;
   username: string;
-  email: string;
   display_name: string | null;
+}
+
+export interface UserSummary extends UserProfile {
+  email: string;
 }
 
 export interface AuthFormValues {
@@ -238,6 +241,7 @@ export interface Order {
 }
 
 export interface Account {
+  user: UserProfile;
   plans: Plan[];
   policies: Policy[];
   claims: Claim[];
