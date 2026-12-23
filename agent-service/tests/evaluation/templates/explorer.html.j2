@@ -1,0 +1,59 @@
+<section id="review">
+  <strong>逐题复核　/　60 道题 · 本地与云端对照</strong>
+  <p>在项目目录中打开时，点击页码可查看 PDF。可先试第 10、22、34 题。</p>
+  <select id="pick" aria-label="题号及问题"></select>
+  <p id="source"></p>
+  <div id="grid"></div>
+  <details id="detail">
+    <summary>查看本地模型的测试输出，内容可能有误</summary>
+    <pre id="reply"></pre>
+  </details>
+  <details id="cloud-detail">
+    <summary>查看云端模型的测试输出，内容可能有误</summary>
+    <pre id="cloud-reply"></pre>
+  </details>
+</section>
+<script>
+const questions = /*DATA*/;
+const pick = document.getElementById('pick');
+for (const id of Object.keys(questions).sort()) {
+  pick.add(new Option(id + '　' + questions[id].query, id));
+}
+function showQuestion() {
+  const q = questions[pick.value];
+  const source = document.getElementById('source');
+  source.textContent = '产品 ' + q.product_id + '　' + q.file;
+  q.original.forEach((phrase, i) => {
+    source.append(document.createElement('br'));
+    for (const page of q.pages[i]) {
+      const link = document.createElement('a');
+      link.href = '../../../data/raw/kb/' + encodeURIComponent(q.file) + '#page=' + page;
+      link.target = '_blank';
+      link.textContent = '第 ' + page + ' 页';
+      source.append(link, '　');
+    }
+    source.append(phrase);
+  });
+  const grid = document.getElementById('grid');
+  grid.replaceChildren();
+  for (const [name, rank] of Object.entries(q.ranks)) {
+    const item = document.createElement('div');
+    const outcome = document.createElement('b');
+    outcome.textContent = rank ? '第 ' + rank + ' 条集齐' : '前三条未集齐';
+    if (!rank) outcome.className = 'miss';
+    item.append(name, outcome);
+    grid.append(item);
+  }
+  const detail = document.getElementById('detail');
+  detail.open = false;
+  detail.hidden = !q.agent;
+  document.getElementById('reply').textContent = q.agent?.answer || '';
+  const cloudDetail = document.getElementById('cloud-detail');
+  cloudDetail.open = false;
+  cloudDetail.hidden = !q.cloud_agent;
+  document.getElementById('cloud-reply').textContent = q.cloud_agent?.answer || '';
+}
+pick.value = '10';
+pick.onchange = showQuestion;
+showQuestion();
+</script>

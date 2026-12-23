@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="392" viewBox="0 0 960 392">
+<title>对比召回、融合与本地重排</title>
+<style>text{font-family:Arial,"Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-serif}</style>
+<rect x="0" y="0" width="960.00" height="392" rx="16" fill="#f7fafd"/>
+<text x="32" y="43" font-size="25" fill="#132e48" font-weight="700" text-anchor="start">对比召回、融合与本地重排</text>
+<text x="32" y="73" font-size="15" fill="#486078" font-weight="400" text-anchor="start">真实 Milvus 子块索引  ·  双路各取 10 条  ·  BGE 在 RRF 前 10 条上重排  ·  均限制产品 ID</text>
+<rect x="238" y="98" width="16.00" height="12" rx="2" fill="#245a96"/>
+<text x="260" y="110" font-size="14" fill="#132e48" font-weight="400" text-anchor="start">首条集齐</text>
+<rect x="354" y="98" width="16.00" height="12" rx="2" fill="#7fd1bd"/>
+<text x="376" y="110" font-size="14" fill="#132e48" font-weight="400" text-anchor="start">第 2–3 条补齐</text>
+<rect x="516" y="98" width="16.00" height="12" rx="2" fill="#e7eef3"/>
+<text x="538" y="110" font-size="14" fill="#132e48" font-weight="400" text-anchor="start">未集齐</text>
+<text x="735" y="110" font-size="14" fill="#132e48" font-weight="400" text-anchor="start">Top 3 命中</text>
+<text x="917" y="110" font-size="14" fill="#132e48" font-weight="400" text-anchor="end">平均字数</text>
+<text x="32" y="150" font-size="17" fill="#132e48" font-weight="600" text-anchor="start">BM25 · 父块</text>
+<rect x="238" y="132" width="470.00" height="24" rx="0" fill="#e7eef3"/>
+<rect x="238" y="132" width="360.33" height="24" rx="0" fill="#7fd1bd"/>
+<rect x="238" y="132" width="305.50" height="24" rx="0" fill="#245a96"/>
+<text x="246" y="150" font-size="15" fill="white" font-weight="700" text-anchor="start">39</text>
+<text x="735" y="150" font-size="18" fill="#04776c" font-weight="700" text-anchor="start">46/60</text>
+<text x="917" y="150" font-size="17" fill="#486078" font-weight="400" text-anchor="end">1447</text>
+<text x="32" y="198" font-size="17" fill="#132e48" font-weight="600" text-anchor="start">向量 · 父块</text>
+<rect x="238" y="180" width="470.00" height="24" rx="0" fill="#e7eef3"/>
+<rect x="238" y="180" width="376.00" height="24" rx="0" fill="#7fd1bd"/>
+<rect x="238" y="180" width="321.17" height="24" rx="0" fill="#245a96"/>
+<text x="246" y="198" font-size="15" fill="white" font-weight="700" text-anchor="start">41</text>
+<text x="735" y="198" font-size="18" fill="#04776c" font-weight="700" text-anchor="start">48/60</text>
+<text x="917" y="198" font-size="17" fill="#486078" font-weight="400" text-anchor="end">1172</text>
+<text x="32" y="246" font-size="17" fill="#132e48" font-weight="600" text-anchor="start">混合 RRF · 父块</text>
+<rect x="238" y="228" width="470.00" height="24" rx="0" fill="#e7eef3"/>
+<rect x="238" y="228" width="376.00" height="24" rx="0" fill="#7fd1bd"/>
+<rect x="238" y="228" width="329.00" height="24" rx="0" fill="#245a96"/>
+<text x="246" y="246" font-size="15" fill="white" font-weight="700" text-anchor="start">42</text>
+<text x="735" y="246" font-size="18" fill="#04776c" font-weight="700" text-anchor="start">48/60</text>
+<text x="917" y="246" font-size="17" fill="#486078" font-weight="400" text-anchor="end">1195</text>
+<text x="32" y="294" font-size="17" fill="#132e48" font-weight="600" text-anchor="start">RRF + BGE · 子块</text>
+<rect x="238" y="276" width="470.00" height="24" rx="0" fill="#e7eef3"/>
+<rect x="238" y="276" width="383.83" height="24" rx="0" fill="#7fd1bd"/>
+<rect x="238" y="276" width="329.00" height="24" rx="0" fill="#245a96"/>
+<text x="246" y="294" font-size="15" fill="white" font-weight="700" text-anchor="start">42</text>
+<text x="735" y="294" font-size="18" fill="#04776c" font-weight="700" text-anchor="start">49/60</text>
+<text x="917" y="294" font-size="17" fill="#486078" font-weight="400" text-anchor="end">970</text>
+<text x="32" y="342" font-size="17" fill="#132e48" font-weight="600" text-anchor="start">RRF + BGE · 父块</text>
+<rect x="238" y="324" width="470.00" height="24" rx="0" fill="#e7eef3"/>
+<rect x="238" y="324" width="383.83" height="24" rx="0" fill="#7fd1bd"/>
+<rect x="238" y="324" width="344.67" height="24" rx="0" fill="#245a96"/>
+<text x="246" y="342" font-size="15" fill="white" font-weight="700" text-anchor="start">44</text>
+<text x="735" y="342" font-size="18" fill="#04776c" font-weight="700" text-anchor="start">49/60</text>
+<text x="917" y="342" font-size="17" fill="#486078" font-weight="400" text-anchor="end">1420</text>
+</svg>

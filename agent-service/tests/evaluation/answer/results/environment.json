@@ -1,0 +1,16 @@
+{
+  "pg": "16",
+  "milvus": "3.0.0",
+  "pymilvus": "3.0.1",
+  "langchain": "1.3.14",
+  "langgraph": "1.2.10",
+  "langchain-milvus": "0.4.0",
+  "langchain-ollama": "1.1.0",
+  "pypdf": "6.15.0",
+  "numpy": "2.5.1",
+  "qwen3-embedding:0.6b": "ac6da0dfba84a81fdbfbaf330198c33cd77c4cdfc53e8bc50eb581914a15621d",
+  "qwen3.5:0.8b": "de63045f29755d4721c09d54c9b45c2dadb644f4fd7d604d4cac90d96049971c",
+  "project_rerank_probe": "qwen3.7-text-rerank / HTTP 403 / AllocationQuota.FreeTierOnly",
+  "project_chat_probe": "APIConnectionError",
+  "local_rerank": "Xenova/bge-reranker-base / model_quantized.onnx / CPU / 6 threads"
+}

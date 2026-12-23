@@ -1,0 +1,542 @@
+[
+  {
+    "id": "01",
+    "ms": 8753,
+    "rank": 1,
+    "hits": 1,
+    "hit1500": 1,
+    "chars": 1614,
+    "count": 3
+  },
+  {
+    "id": "02",
+    "ms": 570,
+    "rank": 1,
+    "hits": 2,
+    "hit1500": 1,
+    "chars": 1069,
+    "count": 3
+  },
+  {
+    "id": "03",
+    "ms": 629,
+    "rank": 1,
+    "hits": 1,
+    "hit1500": 1,
+    "chars": 437,
+    "count": 3
+  },
+  {
+    "id": "04",
+    "ms": 366,
+    "rank": 1,
+    "hits": 2,
+    "hit1500": 1,
+    "chars": 2663,
+    "count": 2
+  },
+  {
+    "id": "05",
+    "ms": 522,
+    "rank": 0,
+    "hits": 0,
+    "hit1500": 0,
+    "chars": 1524,
+    "count": 3
+  },
+  {
+    "id": "06",
+    "ms": 558,
+    "rank": 1,
+    "hits": 2,
+    "hit1500": 1,
+    "chars": 955,
+    "count": 3
+  },
+  {
+    "id": "07",
+    "ms": 487,
+    "rank": 1,
+    "hits": 2,
+    "hit1500": 1,
+    "chars": 1374,
+    "count": 2
+  },
+  {
+    "id": "08",
+    "ms": 369,
+    "rank": 1,
+    "hits": 2,
+    "hit1500": 1,
+    "chars": 892,
+    "count": 2
+  },
+  {
+    "id": "09",
+    "ms": 495,
+    "rank": 0,
+    "hits": 0,
+    "hit1500": 0,
+    "chars": 1494,
+    "count": 2
+  },
+  {
+    "id": "10",
+    "ms": 839,
+    "rank": 1,
+    "hits": 1,
+    "hit1500": 0,
+    "chars": 2400,
+    "count": 1
+  },
+  {
+    "id": "11",
+    "ms": 703,
+    "rank": 1,
+    "hits": 1,
+    "hit1500": 1,
+    "chars": 873,
+    "count": 2
+  },
+  {
+    "id": "12",
+    "ms": 555,
+    "rank": 1,
+    "hits": 2,
+    "hit1500": 1,
+    "chars": 2206,
+    "count": 3
+  },
+  {
+    "id": "13",
+    "ms": 699,
+    "rank": 0,
+    "hits": 0,
+    "hit1500": 0,
+    "chars": 1919,
+    "count": 2
+  },
+  {
+    "id": "14",
+    "ms": 648,
+    "rank": 1,
+    "hits": 1,
+    "hit1500": 1,
+    "chars": 597,
+    "count": 3
+  },
+  {
+    "id": "15",
+    "ms": 561,
+    "rank": 0,
+    "hits": 0,
+    "hit1500": 0,
+    "chars": 877,
+    "count": 3
+  },
+  {
+    "id": "16",
+    "ms": 500,
+    "rank": 2,
+    "hits": 2,
+    "hit1500": 1,
+    "chars": 856,
+    "count": 2
+  },
+  {
+    "id": "17",
+    "ms": 815,
+    "rank": 1,
+    "hits": 1,
+    "hit1500": 1,
+    "chars": 1390,
+    "count": 3
+  },
+  {
+    "id": "18",
+    "ms": 547,
+    "rank": 0,
+    "hits": 1,
+    "hit1500": 0,
+    "chars": 2470,
+    "count": 3
+  },
+  {
+    "id": "19",
+    "ms": 607,
+    "rank": 1,
+    "hits": 2,
+    "hit1500": 1,
+    "chars": 3150,
+    "count": 3
+  },
+  {
+    "id": "20",
+    "ms": 551,
+    "rank": 1,
+    "hits": 1,
+    "hit1500": 1,
+    "chars": 619,
+    "count": 3
+  },
+  {
+    "id": "21",
+    "ms": 490,
+    "rank": 1,
+    "hits": 2,
+    "hit1500": 1,
+    "chars": 3238,
+    "count": 3
+  },
+  {
+    "id": "22",
+    "ms": 520,
+    "rank": 1,
+    "hits": 1,
+    "hit1500": 1,
+    "chars": 2765,
+    "count": 2
+  },
+  {
+    "id": "23",
+    "ms": 577,
+    "rank": 1,
+    "hits": 2,
+    "hit1500": 1,
+    "chars": 2868,
+    "count": 3
+  },
+  {
+    "id": "24",
+    "ms": 452,
+    "rank": 0,
+    "hits": 0,
+    "hit1500": 0,
+    "chars": 2793,
+    "count": 3
+  },
+  {
+    "id": "25",
+    "ms": 408,
+    "rank": 0,
+    "hits": 0,
+    "hit1500": 0,
+    "chars": 841,
+    "count": 2
+  },
+  {
+    "id": "26",
+    "ms": 749,
+    "rank": 1,
+    "hits": 3,
+    "hit1500": 1,
+    "chars": 950,
+    "count": 1
+  },
+  {
+    "id": "27",
+    "ms": 539,
+    "rank": 1,
+    "hits": 2,
+    "hit1500": 1,
+    "chars": 2670,
+    "count": 2
+  },
+  {
+    "id": "28",
+    "ms": 386,
+    "rank": 1,
+    "hits": 2,
+    "hit1500": 1,
+    "chars": 4191,
+    "count": 1
+  },
+  {
+    "id": "29",
+    "ms": 381,
+    "rank": 1,
+    "hits": 2,
+    "hit1500": 1,
+    "chars": 4566,
+    "count": 3
+  },
+  {
+    "id": "30",
+    "ms": 580,
+    "rank": 0,
+    "hits": 0,
+    "hit1500": 0,
+    "chars": 980,
+    "count": 2
+  },
+  {
+    "id": "31",
+    "ms": 551,
+    "rank": 0,
+    "hits": 1,
+    "hit1500": 0,
+    "chars": 2012,
+    "count": 3
+  },
+  {
+    "id": "32",
+    "ms": 493,
+    "rank": 0,
+    "hits": 0,
+    "hit1500": 0,
+    "chars": 642,
+    "count": 3
+  },
+  {
+    "id": "33",
+    "ms": 509,
+    "rank": 1,
+    "hits": 2,
+    "hit1500": 1,
+    "chars": 1479,
+    "count": 3
+  },
+  {
+    "id": "34",
+    "ms": 452,
+    "rank": 1,
+    "hits": 1,
+    "hit1500": 1,
+    "chars": 490,
+    "count": 3
+  },
+  {
+    "id": "35",
+    "ms": 438,
+    "rank": 1,
+    "hits": 1,
+    "hit1500": 1,
+    "chars": 563,
+    "count": 3
+  },
+  {
+    "id": "36",
+    "ms": 415,
+    "rank": 1,
+    "hits": 2,
+    "hit1500": 1,
+    "chars": 1409,
+    "count": 2
+  },
+  {
+    "id": "37",
+    "ms": 585,
+    "rank": 1,
+    "hits": 1,
+    "hit1500": 1,
+    "chars": 627,
+    "count": 3
+  },
+  {
+    "id": "38",
+    "ms": 442,
+    "rank": 1,
+    "hits": 1,
+    "hit1500": 1,
+    "chars": 955,
+    "count": 2
+  },
+  {
+    "id": "39",
+    "ms": 557,
+    "rank": 1,
+    "hits": 2,
+    "hit1500": 1,
+    "chars": 706,
+    "count": 3
+  },
+  {
+    "id": "40",
+    "ms": 529,
+    "rank": 1,
+    "hits": 1,
+    "hit1500": 1,
+    "chars": 1573,
+    "count": 3
+  },
+  {
+    "id": "41",
+    "ms": 455,
+    "rank": 1,
+    "hits": 1,
+    "hit1500": 1,
+    "chars": 665,
+    "count": 3
+  },
+  {
+    "id": "42",
+    "ms": 529,
+    "rank": 1,
+    "hits": 2,
+    "hit1500": 1,
+    "chars": 480,
+    "count": 3
+  },
+  {
+    "id": "43",
+    "ms": 659,
+    "rank": 1,
+    "hits": 1,
+    "hit1500": 1,
+    "chars": 800,
+    "count": 3
+  },
+  {
+    "id": "44",
+    "ms": 465,
+    "rank": 1,
+    "hits": 2,
+    "hit1500": 1,
+    "chars": 826,
+    "count": 3
+  },
+  {
+    "id": "45",
+    "ms": 665,
+    "rank": 1,
+    "hits": 1,
+    "hit1500": 1,
+    "chars": 1014,
+    "count": 3
+  },
+  {
+    "id": "46",
+    "ms": 1049,
+    "rank": 1,
+    "hits": 2,
+    "hit1500": 1,
+    "chars": 888,
+    "count": 3
+  },
+  {
+    "id": "47",
+    "ms": 588,
+    "rank": 1,
+    "hits": 1,
+    "hit1500": 1,
+    "chars": 1437,
+    "count": 3
+  },
+  {
+    "id": "48",
+    "ms": 914,
+    "rank": 1,
+    "hits": 2,
+    "hit1500": 1,
+    "chars": 1243,
+    "count": 2
+  },
+  {
+    "id": "49",
+    "ms": 421,
+    "rank": 1,
+    "hits": 1,
+    "hit1500": 1,
+    "chars": 1159,
+    "count": 3
+  },
+  {
+    "id": "50",
+    "ms": 440,
+    "rank": 1,
+    "hits": 1,
+    "hit1500": 1,
+    "chars": 1798,
+    "count": 2
+  },
+  {
+    "id": "51",
+    "ms": 420,
+    "rank": 1,
+    "hits": 1,
+    "hit1500": 1,
+    "chars": 965,
+    "count": 3
+  },
+  {
+    "id": "52",
+    "ms": 416,
+    "rank": 1,
+    "hits": 1,
+    "hit1500": 1,
+    "chars": 1214,
+    "count": 3
+  },
+  {
+    "id": "53",
+    "ms": 451,
+    "rank": 1,
+    "hits": 2,
+    "hit1500": 1,
+    "chars": 830,
+    "count": 3
+  },
+  {
+    "id": "54",
+    "ms": 437,
+    "rank": 1,
+    "hits": 2,
+    "hit1500": 1,
+    "chars": 1673,
+    "count": 3
+  },
+  {
+    "id": "55",
+    "ms": 550,
+    "rank": 1,
+    "hits": 1,
+    "hit1500": 1,
+    "chars": 911,
+    "count": 3
+  },
+  {
+    "id": "56",
+    "ms": 469,
+    "rank": 1,
+    "hits": 2,
+    "hit1500": 1,
+    "chars": 333,
+    "count": 3
+  },
+  {
+    "id": "57",
+    "ms": 754,
+    "rank": 1,
+    "hits": 1,
+    "hit1500": 1,
+    "chars": 1158,
+    "count": 2
+  },
+  {
+    "id": "58",
+    "ms": 455,
+    "rank": 1,
+    "hits": 1,
+    "hit1500": 1,
+    "chars": 1063,
+    "count": 3
+  },
+  {
+    "id": "59",
+    "ms": 497,
+    "rank": 1,
+    "hits": 1,
+    "hit1500": 1,
+    "chars": 1086,
+    "count": 3
+  },
+  {
+    "id": "60",
+    "ms": 497,
+    "rank": 1,
+    "hits": 1,
+    "hit1500": 1,
+    "chars": 817,
+    "count": 3
+  }
+]

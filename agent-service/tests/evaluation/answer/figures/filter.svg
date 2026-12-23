@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="336" viewBox="0 0 960 336">
+<title>确定产品后，限制检索范围能减少多少误引？</title>
+<style>text{font-family:Arial,"Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-serif}</style>
+<rect x="0" y="0" width="960.00" height="336" rx="16" fill="#f7fafd"/>
+<text x="32" y="43" font-size="25" fill="#132e48" font-weight="700" text-anchor="start">确定产品后，限制检索范围能减少多少误引？</text>
+<text x="32" y="73" font-size="15" fill="#486078" font-weight="400" text-anchor="start">对同一批向量做精确 L2 排序。左列为全库搜索，右列先按已知产品 ID 筛选。</text>
+<text x="32" y="165" font-size="17" fill="#132e48" font-weight="600" text-anchor="start">第一条产品正确</text>
+<text x="254" y="119" font-size="16" fill="#245a96" font-weight="700" text-anchor="start">全库</text>
+<rect x="254" y="148" width="236.00" height="20" rx="0" fill="#e7eef3"/>
+<rect x="254" y="148" width="90.47" height="20" rx="0" fill="#245a96"/>
+<text x="508" y="165" font-size="17" fill="#245a96" font-weight="700" text-anchor="start">23/60</text>
+<text x="604" y="119" font-size="16" fill="#04776c" font-weight="700" text-anchor="start">限定产品 ID</text>
+<rect x="604" y="148" width="236.00" height="20" rx="0" fill="#e7eef3"/>
+<rect x="604" y="148" width="236.00" height="20" rx="0" fill="#04776c"/>
+<text x="858" y="165" font-size="17" fill="#04776c" font-weight="700" text-anchor="start">60/60</text>
+<text x="32" y="229" font-size="17" fill="#132e48" font-weight="600" text-anchor="start">前三条全属目标产品</text>
+<rect x="254" y="212" width="236.00" height="20" rx="0" fill="#e7eef3"/>
+<rect x="254" y="212" width="19.67" height="20" rx="0" fill="#245a96"/>
+<text x="508" y="229" font-size="17" fill="#245a96" font-weight="700" text-anchor="start">5/60</text>
+<rect x="604" y="212" width="236.00" height="20" rx="0" fill="#e7eef3"/>
+<rect x="604" y="212" width="236.00" height="20" rx="0" fill="#04776c"/>
+<text x="858" y="229" font-size="17" fill="#04776c" font-weight="700" text-anchor="start">60/60</text>
+<text x="32" y="293" font-size="17" fill="#132e48" font-weight="600" text-anchor="start">目标产品的证据完整</text>
+<rect x="254" y="276" width="236.00" height="20" rx="0" fill="#e7eef3"/>
+<rect x="254" y="276" width="129.80" height="20" rx="0" fill="#245a96"/>
+<text x="508" y="293" font-size="17" fill="#245a96" font-weight="700" text-anchor="start">33/60</text>
+<rect x="604" y="276" width="236.00" height="20" rx="0" fill="#e7eef3"/>
+<rect x="604" y="276" width="188.80" height="20" rx="0" fill="#04776c"/>
+<text x="858" y="293" font-size="17" fill="#04776c" font-weight="700" text-anchor="start">48/60</text>
+</svg>

@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="344" viewBox="0 0 960 344">
+<title>增加原文检索，能补回遗漏的条款吗？</title>
+<style>text{font-family:Arial,"Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-serif}</style>
+<rect x="0" y="0" width="960.00" height="344" rx="16" fill="#f7fafd"/>
+<text x="32" y="43" font-size="25" fill="#132e48" font-weight="700" text-anchor="start">增加原文检索，能补回遗漏的条款吗？</text>
+<text x="32" y="73" font-size="15" fill="#486078" font-weight="400" text-anchor="start">探索性对照  ·  原文采用递归切分与向量检索  ·  组合固定取两条 RRF 父块和一条 PyPDF 原文</text>
+<rect x="238" y="98" width="16.00" height="12" rx="2" fill="#245a96"/>
+<text x="260" y="110" font-size="14" fill="#132e48" font-weight="400" text-anchor="start">首条集齐</text>
+<rect x="354" y="98" width="16.00" height="12" rx="2" fill="#7fd1bd"/>
+<text x="376" y="110" font-size="14" fill="#132e48" font-weight="400" text-anchor="start">第 2–3 条补齐</text>
+<rect x="516" y="98" width="16.00" height="12" rx="2" fill="#e7eef3"/>
+<text x="538" y="110" font-size="14" fill="#132e48" font-weight="400" text-anchor="start">未集齐</text>
+<text x="735" y="110" font-size="14" fill="#132e48" font-weight="400" text-anchor="start">Top 3 命中</text>
+<text x="917" y="110" font-size="14" fill="#132e48" font-weight="400" text-anchor="end">平均字数</text>
+<text x="32" y="150" font-size="17" fill="#132e48" font-weight="600" text-anchor="start">PyMuPDF 原文</text>
+<rect x="238" y="132" width="470.00" height="24" rx="0" fill="#e7eef3"/>
+<rect x="238" y="132" width="407.33" height="24" rx="0" fill="#7fd1bd"/>
+<rect x="238" y="132" width="305.50" height="24" rx="0" fill="#245a96"/>
+<text x="246" y="150" font-size="15" fill="white" font-weight="700" text-anchor="start">39</text>
+<text x="735" y="150" font-size="18" fill="#04776c" font-weight="700" text-anchor="start">52/60</text>
+<text x="917" y="150" font-size="17" fill="#486078" font-weight="400" text-anchor="end">1007</text>
+<text x="32" y="198" font-size="17" fill="#132e48" font-weight="600" text-anchor="start">PyPDF 原文</text>
+<rect x="238" y="180" width="470.00" height="24" rx="0" fill="#e7eef3"/>
+<rect x="238" y="180" width="391.67" height="24" rx="0" fill="#7fd1bd"/>
+<rect x="238" y="180" width="274.17" height="24" rx="0" fill="#245a96"/>
+<text x="246" y="198" font-size="15" fill="white" font-weight="700" text-anchor="start">35</text>
+<text x="735" y="198" font-size="18" fill="#04776c" font-weight="700" text-anchor="start">50/60</text>
+<text x="917" y="198" font-size="17" fill="#486078" font-weight="400" text-anchor="end">1201</text>
+<text x="32" y="246" font-size="17" fill="#132e48" font-weight="600" text-anchor="start">混合 RRF · 父块</text>
+<rect x="238" y="228" width="470.00" height="24" rx="0" fill="#e7eef3"/>
+<rect x="238" y="228" width="376.00" height="24" rx="0" fill="#7fd1bd"/>
+<rect x="238" y="228" width="329.00" height="24" rx="0" fill="#245a96"/>
+<text x="246" y="246" font-size="15" fill="white" font-weight="700" text-anchor="start">42</text>
+<text x="735" y="246" font-size="18" fill="#04776c" font-weight="700" text-anchor="start">48/60</text>
+<text x="917" y="246" font-size="17" fill="#486078" font-weight="400" text-anchor="end">1195</text>
+<text x="32" y="294" font-size="17" fill="#132e48" font-weight="600" text-anchor="start">两条父块 + 一条原文</text>
+<rect x="238" y="276" width="470.00" height="24" rx="0" fill="#e7eef3"/>
+<rect x="238" y="276" width="415.17" height="24" rx="0" fill="#7fd1bd"/>
+<rect x="238" y="276" width="329.00" height="24" rx="0" fill="#245a96"/>
+<text x="246" y="294" font-size="15" fill="white" font-weight="700" text-anchor="start">42</text>
+<text x="735" y="294" font-size="18" fill="#04776c" font-weight="700" text-anchor="start">53/60</text>
+<text x="917" y="294" font-size="17" fill="#486078" font-weight="400" text-anchor="end">1435</text>
+</svg>

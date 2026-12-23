@@ -1,0 +1,91 @@
+{
+  "cloud_retrieval": {
+    "n": 60,
+    "top1": 49,
+    "top3": 50,
+    "mrr3": 0.825,
+    "hit1500": 49,
+    "median_ms": 525.5,
+    "mean_chars": 1434
+  },
+  "cloud_routes": {
+    "n": 30,
+    "correct": 30,
+    "rule": 3,
+    "errors": 0,
+    "median_ms": 696.5,
+    "by_intent": {
+      "chitchat": {
+        "n": 6,
+        "correct": 6
+      },
+      "recommendation_plan": {
+        "n": 6,
+        "correct": 6
+      },
+      "claim": {
+        "n": 6,
+        "correct": 6
+      },
+      "human_handoff": {
+        "n": 6,
+        "correct": 6
+      },
+      "fallback": {
+        "n": 6,
+        "correct": 6
+      }
+    }
+  },
+  "local_routes": {
+    "n": 30,
+    "correct": 25,
+    "rule": 3,
+    "errors": 0,
+    "median_ms": 896.0,
+    "by_intent": {
+      "chitchat": {
+        "n": 6,
+        "correct": 6
+      },
+      "recommendation_plan": {
+        "n": 6,
+        "correct": 5
+      },
+      "claim": {
+        "n": 6,
+        "correct": 6
+      },
+      "human_handoff": {
+        "n": 6,
+        "correct": 5
+      },
+      "fallback": {
+        "n": 6,
+        "correct": 3
+      }
+    }
+  },
+  "cloud_answers": {
+    "n": 12,
+    "tool": 12,
+    "refs_valid": 12,
+    "supported": 12,
+    "fact": 12,
+    "joint": 12,
+    "errors": 0,
+    "median_ms": 5967.5,
+    "max_ms": 7596
+  },
+  "local_answers": {
+    "n": 12,
+    "tool": 12,
+    "refs_valid": 5,
+    "supported": 4,
+    "fact": 8,
+    "joint": 4,
+    "errors": 0,
+    "median_ms": 5182.0,
+    "max_ms": 44819
+  }
+}

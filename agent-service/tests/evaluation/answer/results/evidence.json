@@ -1,0 +1,1418 @@
+[
+  {
+    "id": "01",
+    "product_id": 1,
+    "kind": "期限",
+    "query": "复效以后多久才过等待期？",
+    "evidence": [
+      "最后复效之日起180日"
+    ],
+    "plain": true,
+    "layout": true,
+    "mupdf": true,
+    "indexed": true,
+    "pages": [
+      [
+        3
+      ]
+    ],
+    "original": [
+      "最后复效）之日起180日"
+    ]
+  },
+  {
+    "id": "02",
+    "product_id": 1,
+    "kind": "组合",
+    "query": "保险费晚交有几天宽限？期间出险会扣钱吗？",
+    "evidence": [
+      "60日为保险费交纳的宽限期",
+      "扣除您欠交的保险费"
+    ],
+    "plain": true,
+    "layout": true,
+    "mupdf": true,
+    "indexed": true,
+    "pages": [
+      [
+        12
+      ],
+      [
+        12
+      ]
+    ],
+    "original": [
+      "60日为保险费交纳的宽限期",
+      "扣除您欠交的保险费"
+    ]
+  },
+  {
+    "id": "03",
+    "product_id": 1,
+    "kind": "期限",
+    "query": "签收保单后还能反悔多少天？",
+    "evidence": [
+      "签收本合同之日起15日内为犹豫期"
+    ],
+    "plain": true,
+    "layout": true,
+    "mupdf": true,
+    "indexed": true,
+    "pages": [
+      [
+        14
+      ]
+    ],
+    "original": [
+      "签收本合同之日起15日内为犹豫期"
+    ]
+  },
+  {
+    "id": "04",
+    "product_id": 1,
+    "kind": "组合",
+    "query": "首次重度疾病陪护金最多领几次？去世还继续给吗？",
+    "evidence": [
+      "陪护保险金的次数以六次为限",
+      "身故我们不再承担给付首次重度"
+    ],
+    "plain": true,
+    "layout": true,
+    "mupdf": true,
+    "indexed": true,
+    "pages": [
+      [
+        10
+      ],
+      [
+        10
+      ]
+    ],
+    "original": [
+      "陪护保险金的次数以六次为限",
+      "身故，我们不再承担给付首次重度"
+    ]
+  },
+  {
+    "id": "05",
+    "product_id": 1,
+    "kind": "定义",
+    "query": "条款对丝虫病造成的象皮肿要求达到哪一级？",
+    "evidence": [
+      "国际淋巴学会分级为3级"
+    ],
+    "plain": true,
+    "layout": true,
+    "mupdf": true,
+    "indexed": false,
+    "pages": [
+      [
+        22
+      ]
+    ],
+    "original": [
+      "国际淋巴学会分级为3级"
+    ]
+  },
+  {
+    "id": "06",
+    "product_id": 2,
+    "kind": "组合",
+    "query": "等待期多久？意外导致的事故也要等吗？",
+    "evidence": [
+      "起180日为等待期",
+      "保险事故的无等待期"
+    ],
+    "plain": true,
+    "layout": true,
+    "mupdf": true,
+    "indexed": true,
+    "pages": [
+      [
+        3
+      ],
+      [
+        4
+      ]
+    ],
+    "original": [
+      "起180日为等待期",
+      "保险事故的，无等待期"
+    ]
+  },
+  {
+    "id": "07",
+    "product_id": 2,
+    "kind": "组合",
+    "query": "轻症能赔几次？同一种轻症能反复赔吗？",
+    "evidence": [
+      "每种轻度疾病限给付一次",
+      "轻度疾病保险金累计给付次数以四次为限"
+    ],
+    "plain": true,
+    "layout": true,
+    "mupdf": true,
+    "indexed": true,
+    "pages": [
+      [
+        5
+      ],
+      [
+        5
+      ]
+    ],
+    "original": [
+      "每种轻度疾病限给付一次",
+      "轻度疾病保险金累计给付次数以四次为限"
+    ]
+  },
+  {
+    "id": "08",
+    "product_id": 2,
+    "kind": "组合",
+    "query": "顶梁柱关爱金对子女和父母的年龄条件分别是什么？",
+    "evidence": [
+      "未年满18周岁不含18周岁生日且生存",
+      "已年满60周岁含60周岁生日且生存"
+    ],
+    "plain": true,
+    "layout": true,
+    "mupdf": false,
+    "indexed": true,
+    "pages": [
+      [
+        10
+      ],
+      [
+        10
+      ]
+    ],
+    "original": [
+      "未年满18周岁（不含18周岁生日）且生存",
+      "已年满60周岁（含60周岁生日）且生存"
+    ]
+  },
+  {
+    "id": "09",
+    "product_id": 2,
+    "kind": "定义",
+    "query": "条款里原位癌对基底膜有什么要求？",
+    "evidence": [
+      "尚未穿破基底膜浸润周围正常组织"
+    ],
+    "plain": true,
+    "layout": true,
+    "mupdf": true,
+    "indexed": false,
+    "pages": [
+      [
+        42
+      ]
+    ],
+    "original": [
+      "尚未穿破基底膜浸润周围正常组织"
+    ]
+  },
+  {
+    "id": "10",
+    "product_id": 2,
+    "kind": "例外",
+    "query": "如果是意外造成重疾，多次赔付还有间隔要求吗？",
+    "evidence": [
+      "不受上述条款所约定的时间间隔的限制"
+    ],
+    "plain": true,
+    "layout": true,
+    "mupdf": true,
+    "indexed": true,
+    "pages": [
+      [
+        8
+      ]
+    ],
+    "original": [
+      "不受上述条款所约定的时间间隔的限制"
+    ]
+  },
+  {
+    "id": "11",
+    "product_id": 3,
+    "kind": "期限",
+    "query": "医联有盟从复效算等待期是多少天？",
+    "evidence": [
+      "起90日为等待期"
+    ],
+    "plain": true,
+    "layout": true,
+    "mupdf": true,
+    "indexed": true,
+    "pages": [
+      [
+        3
+      ]
+    ],
+    "original": [
+      "起90日为等待期"
+    ]
+  },
+  {
+    "id": "12",
+    "product_id": 3,
+    "kind": "组合",
+    "query": "健康管理系数最低能降到多少？下降了还可以恢复吗？",
+    "evidence": [
+      "健康管理系数最低以60为限",
+      "健康管理系数降低后不可恢复"
+    ],
+    "plain": true,
+    "layout": true,
+    "mupdf": true,
+    "indexed": true,
+    "pages": [
+      [
+        4
+      ],
+      [
+        4
+      ]
+    ],
+    "original": [
+      "健康管理系数最低以60%为限",
+      "健康管理系数降低后不可恢复"
+    ]
+  },
+  {
+    "id": "13",
+    "product_id": 3,
+    "kind": "资料",
+    "query": "指定合作医院的名单具体从哪儿查？",
+    "evidence": [
+      "合作医疗机构清单可登陆本公司官网"
+    ],
+    "plain": true,
+    "layout": true,
+    "mupdf": true,
+    "indexed": false,
+    "pages": [
+      [
+        4
+      ]
+    ],
+    "original": [
+      "合作医疗机构清单可登陆本公司官网"
+    ]
+  },
+  {
+    "id": "14",
+    "product_id": 3,
+    "kind": "期限",
+    "query": "受益人请求给付保险金的诉讼时效多久？",
+    "evidence": [
+      "请求给付保险金的诉讼时效期间为2年"
+    ],
+    "plain": true,
+    "layout": true,
+    "mupdf": true,
+    "indexed": true,
+    "pages": [
+      [
+        11
+      ]
+    ],
+    "original": [
+      "请求给付保险金的诉讼时效期间为2年"
+    ]
+  },
+  {
+    "id": "15",
+    "product_id": 3,
+    "kind": "定义",
+    "query": "严重一型糖尿病要依赖外源性胰岛素多久？",
+    "evidence": [
+      "外源性胰岛素维持180日以上"
+    ],
+    "plain": true,
+    "layout": true,
+    "mupdf": true,
+    "indexed": false,
+    "pages": [
+      [
+        21
+      ]
+    ],
+    "original": [
+      "外源性胰岛素维持180日以上"
+    ]
+  },
+  {
+    "id": "16",
+    "product_id": 4,
+    "kind": "组合",
+    "query": "保单本身管几年？能保证续保几年？",
+    "evidence": [
+      "本合同的保险期间为一年",
+      "保证续保期间为20年"
+    ],
+    "plain": true,
+    "layout": true,
+    "mupdf": true,
+    "indexed": true,
+    "pages": [
+      [
+        3
+      ],
+      [
+        3
+      ]
+    ],
+    "original": [
+      "本合同的保险期间为一年",
+      "保证续保期间为20年"
+    ]
+  },
+  {
+    "id": "17",
+    "product_id": 4,
+    "kind": "例外",
+    "query": "保证续保期还没到期，家庭保单里能再加人吗？",
+    "evidence": [
+      "不接受增加家庭保单成员"
+    ],
+    "plain": true,
+    "layout": true,
+    "mupdf": true,
+    "indexed": true,
+    "pages": [
+      [
+        2
+      ]
+    ],
+    "original": [
+      "不接受增加家庭保单成员"
+    ]
+  },
+  {
+    "id": "18",
+    "product_id": 4,
+    "kind": "组合",
+    "query": "费率首次调整要等几年？两次调价至少隔多久？",
+    "evidence": [
+      "上市销售之日起满3年",
+      "每次费率调整间隔不短于1年"
+    ],
+    "plain": true,
+    "layout": true,
+    "mupdf": true,
+    "indexed": false,
+    "pages": [
+      [
+        18
+      ],
+      [
+        18
+      ]
+    ],
+    "original": [
+      "上市销售之日起满3年",
+      "每次费率调整间隔不短于1年"
+    ]
+  },
+  {
+    "id": "19",
+    "product_id": 4,
+    "kind": "例外",
+    "query": "质子重离子医疗费里药品费算吗？化疗费用也算吗？",
+    "evidence": [
+      "质子重离子放射治疗",
+      "药品费但不包括化学疗法"
+    ],
+    "plain": true,
+    "layout": true,
+    "mupdf": true,
+    "indexed": true,
+    "pages": [
+      [
+        10,
+        52,
+        53,
+        54
+      ],
+      [
+        10
+      ]
+    ],
+    "original": [
+      "质子、重离子放射治疗",
+      "药品费，但不包括化学疗法"
+    ]
+  },
+  {
+    "id": "20",
+    "product_id": 4,
+    "kind": "期限",
+    "query": "知道出险后需要在几天内报案？",
+    "evidence": [
+      "保险事故发生后10日内通知本公司"
+    ],
+    "plain": true,
+    "layout": true,
+    "mupdf": true,
+    "indexed": true,
+    "pages": [
+      [
+        16
+      ]
+    ],
+    "original": [
+      "保险事故发生后10日内通知本公司"
+    ]
+  },
+  {
+    "id": "21",
+    "product_id": 5,
+    "kind": "组合",
+    "query": "家庭保单能在保证续保期满时加人吗？新人按什么身份算？",
+    "evidence": [
+      "届满时续保本合同的投保人可以向本公司申请增加家庭保单成员",
+      "新增家庭成员为首次"
+    ],
+    "plain": true,
+    "layout": true,
+    "mupdf": true,
+    "indexed": true,
+    "pages": [
+      [
+        2
+      ],
+      [
+        2
+      ]
+    ],
+    "original": [
+      "届满时续保本合同的，投保人可以向本公司申请增加家庭保单成员",
+      "新增家庭成员为首次"
+    ]
+  },
+  {
+    "id": "22",
+    "product_id": 5,
+    "kind": "金额",
+    "query": "涨保费时每次调整最高多少？",
+    "evidence": [
+      "调整幅度上限为30"
+    ],
+    "plain": true,
+    "layout": true,
+    "mupdf": true,
+    "indexed": true,
+    "pages": [
+      [
+        18
+      ]
+    ],
+    "original": [
+      "调整幅度上限为30%"
+    ]
+  },
+  {
+    "id": "23",
+    "product_id": 5,
+    "kind": "定义",
+    "query": "达芬奇手术机器人的专用耗材算在手术机器人使用费里吗？",
+    "evidence": [
+      "达芬奇手术机器人",
+      "含手术机器人专用医用耗材费"
+    ],
+    "plain": true,
+    "layout": true,
+    "mupdf": true,
+    "indexed": true,
+    "pages": [
+      [
+        8,
+        9,
+        10
+      ],
+      [
+        8,
+        9,
+        10
+      ]
+    ],
+    "original": [
+      "达芬奇手术机器人",
+      "含手术机器人专用医用耗材费"
+    ]
+  },
+  {
+    "id": "24",
+    "product_id": 5,
+    "kind": "资料",
+    "query": "如何查指定的质子重离子医疗机构清单？",
+    "evidence": [
+      "质子重离子医疗机构清单将在本公司的官方网站"
+    ],
+    "plain": true,
+    "layout": true,
+    "mupdf": true,
+    "indexed": false,
+    "pages": [
+      [
+        9
+      ]
+    ],
+    "original": [
+      "质子重离子医疗机构清单将在本公司的官方网站"
+    ]
+  },
+  {
+    "id": "25",
+    "product_id": 5,
+    "kind": "期限",
+    "query": "调整费率前需要公示多长时间？",
+    "evidence": [
+      "公示期不短于30日"
+    ],
+    "plain": true,
+    "layout": true,
+    "mupdf": true,
+    "indexed": false,
+    "pages": [
+      [
+        18
+      ]
+    ],
+    "original": [
+      "公示期不短于30日"
+    ]
+  },
+  {
+    "id": "26",
+    "product_id": 6,
+    "kind": "组合",
+    "query": "重疾异地转诊可以带几名亲属？飞机和高铁分别能坐什么等级？",
+    "evidence": [
+      "被保险人的一名亲属",
+      "经济舱包含超级经济舱",
+      "软卧或一等座为限"
+    ],
+    "plain": true,
+    "layout": true,
+    "mupdf": true,
+    "indexed": true,
+    "pages": [
+      [
+        9,
+        18
+      ],
+      [
+        9,
+        59
+      ],
+      [
+        9,
+        59
+      ]
+    ],
+    "original": [
+      "被保险人的一名亲属",
+      "经济舱（包含超级经济舱",
+      "软卧或一等座为限"
+    ]
+  },
+  {
+    "id": "27",
+    "product_id": 6,
+    "kind": "组合",
+    "query": "一般医疗住院前后的门急诊能往前和往后各算多少天？",
+    "evidence": [
+      "住院前30日含住院当日",
+      "出院后30日含出院当日"
+    ],
+    "plain": true,
+    "layout": true,
+    "mupdf": true,
+    "indexed": true,
+    "pages": [
+      [
+        2,
+        3
+      ],
+      [
+        2,
+        3
+      ]
+    ],
+    "original": [
+      "住院前30日（含住院当日",
+      "出院后30日（含出院当日"
+    ]
+  },
+  {
+    "id": "28",
+    "product_id": 6,
+    "kind": "组合",
+    "query": "院外特药一张处方最多开几天？买之前要过审核吗？",
+    "evidence": [
+      "处方剂量不超过30日",
+      "提交相应材料并通过处方审核"
+    ],
+    "plain": true,
+    "layout": true,
+    "mupdf": true,
+    "indexed": true,
+    "pages": [
+      [
+        5,
+        6,
+        7,
+        29
+      ],
+      [
+        5,
+        6,
+        7
+      ]
+    ],
+    "original": [
+      "处方剂量不超过30日",
+      "提交相应材料并通过处方审核"
+    ]
+  },
+  {
+    "id": "29",
+    "product_id": 6,
+    "kind": "组合",
+    "query": "到期能自动续保吗？产品停售后还能申请吗？",
+    "evidence": [
+      "本合同为不保证续保合同",
+      "保险人将不再接受投保申请"
+    ],
+    "plain": true,
+    "layout": true,
+    "mupdf": true,
+    "indexed": true,
+    "pages": [
+      [
+        15
+      ],
+      [
+        15
+      ]
+    ],
+    "original": [
+      "本合同为不保证续保合同",
+      "保险人将不再接受投保申请"
+    ]
+  },
+  {
+    "id": "30",
+    "product_id": 6,
+    "kind": "资料",
+    "query": "重疾住院护工费用垫付审核通过之后谁和谁结算？",
+    "evidence": [
+      "由保险人与保险人指定或认可的医疗服务机构直接结算"
+    ],
+    "plain": true,
+    "layout": true,
+    "mupdf": true,
+    "indexed": false,
+    "pages": [
+      [
+        24
+      ]
+    ],
+    "original": [
+      "由保险人与保险人指定或认可的医疗服务机构直接结算"
+    ]
+  },
+  {
+    "id": "31",
+    "product_id": 7,
+    "kind": "组合",
+    "query": "保单贷款通常能借多久？利息按什么方式算？",
+    "evidence": [
+      "贷款期限一般不超过六个月",
+      "通过年复利方式进行计息"
+    ],
+    "plain": true,
+    "layout": true,
+    "mupdf": true,
+    "indexed": false,
+    "pages": [
+      [
+        8
+      ],
+      [
+        8
+      ]
+    ],
+    "original": [
+      "贷款期限一般不超过六个月",
+      "通过年复利方式进行计息"
+    ]
+  },
+  {
+    "id": "32",
+    "product_id": 7,
+    "kind": "资料",
+    "query": "指定第二投保人，谁要签字同意？",
+    "evidence": [
+      "被保险人或其监护人本人的书面同意"
+    ],
+    "plain": true,
+    "layout": true,
+    "mupdf": true,
+    "indexed": false,
+    "pages": [
+      [
+        8
+      ]
+    ],
+    "original": [
+      "被保险人（或其监护人）本人的书面同意"
+    ]
+  },
+  {
+    "id": "33",
+    "product_id": 7,
+    "kind": "组合",
+    "query": "每年一定有分红吗？会发什么通知？",
+    "evidence": [
+      "保单红利是不保证的",
+      "每年向您寄送红利派发通知书"
+    ],
+    "plain": true,
+    "layout": true,
+    "mupdf": true,
+    "indexed": true,
+    "pages": [
+      [
+        1,
+        6
+      ],
+      [
+        6
+      ]
+    ],
+    "original": [
+      "保单红利是不保证的",
+      "每年向您寄送红利派发通知书"
+    ]
+  },
+  {
+    "id": "34",
+    "product_id": 7,
+    "kind": "期限",
+    "query": "分期续交迟了有多长宽限期？",
+    "evidence": [
+      "次日零时起60日为宽限期"
+    ],
+    "plain": true,
+    "layout": true,
+    "mupdf": true,
+    "indexed": true,
+    "pages": [
+      [
+        7
+      ]
+    ],
+    "original": [
+      "次日零时起60日为宽限期"
+    ]
+  },
+  {
+    "id": "35",
+    "product_id": 7,
+    "kind": "金额",
+    "query": "能把现金价值全贷出来吗？",
+    "evidence": [
+      "最高不得超过本合同当时现金价值的80"
+    ],
+    "plain": true,
+    "layout": true,
+    "mupdf": true,
+    "indexed": true,
+    "pages": [
+      [
+        8
+      ]
+    ],
+    "original": [
+      "最高不得超过本合同当时现金价值的80%"
+    ]
+  },
+  {
+    "id": "36",
+    "product_id": 8,
+    "kind": "组合",
+    "query": "红利购买交清保额从哪天生效？还能参与分红吗？",
+    "evidence": [
+      "自该保单周年日起生效且参加分红",
+      "购买交清保额"
+    ],
+    "plain": true,
+    "layout": true,
+    "mupdf": true,
+    "indexed": true,
+    "pages": [
+      [
+        6
+      ],
+      [
+        6,
+        9,
+        12
+      ]
+    ],
+    "original": [
+      "自该保单周年日起生效，且参加分红",
+      "购买交清保额"
+    ]
+  },
+  {
+    "id": "37",
+    "product_id": 8,
+    "kind": "期限",
+    "query": "刚收到合同，有多少天可以犹豫？",
+    "evidence": [
+      "签收本合同之日起有15日的犹豫期"
+    ],
+    "plain": true,
+    "layout": true,
+    "mupdf": true,
+    "indexed": true,
+    "pages": [
+      [
+        3
+      ]
+    ],
+    "original": [
+      "签收本合同之日起，有15日的犹豫期"
+    ]
+  },
+  {
+    "id": "38",
+    "product_id": 8,
+    "kind": "例外",
+    "query": "指定了几个身故受益人没写分配比例怎么处理？",
+    "evidence": [
+      "各受益人按照相等份额享有受益权"
+    ],
+    "plain": true,
+    "layout": true,
+    "mupdf": true,
+    "indexed": true,
+    "pages": [
+      [
+        6
+      ]
+    ],
+    "original": [
+      "各受益人按照相等份额享有受益权"
+    ]
+  },
+  {
+    "id": "39",
+    "product_id": 8,
+    "kind": "组合",
+    "query": "保单贷款会先扣欠款再算额度吗？最久能贷几个月？",
+    "evidence": [
+      "扣除各项欠款后余额的80",
+      "贷款期限最长不超过6个月"
+    ],
+    "plain": true,
+    "layout": true,
+    "mupdf": true,
+    "indexed": true,
+    "pages": [
+      [
+        9
+      ],
+      [
+        9
+      ]
+    ],
+    "original": [
+      "扣除各项欠款后余额的80%",
+      "贷款期限最长不超过6个月"
+    ]
+  },
+  {
+    "id": "40",
+    "product_id": 8,
+    "kind": "金额",
+    "query": "每年保单红利金额是固定的吗？",
+    "evidence": [
+      "保单红利是不确定的"
+    ],
+    "plain": true,
+    "layout": true,
+    "mupdf": true,
+    "indexed": true,
+    "pages": [
+      [
+        5
+      ]
+    ],
+    "original": [
+      "保单红利是不确定的"
+    ]
+  },
+  {
+    "id": "41",
+    "product_id": 9,
+    "kind": "金额",
+    "query": "一个保单年度减保额度上限是多少？",
+    "evidence": [
+      "不得超过本合同生效时基本保险金额的20"
+    ],
+    "plain": true,
+    "layout": true,
+    "mupdf": true,
+    "indexed": true,
+    "pages": [
+      [
+        3
+      ]
+    ],
+    "original": [
+      "不得超过本合同生效时基本保险金额的20%"
+    ]
+  },
+  {
+    "id": "42",
+    "product_id": 9,
+    "kind": "组合",
+    "query": "贷款上限怎么计算？一次最长可以贷多久？",
+    "evidence": [
+      "现金价值的80扣除各项欠款后的余额",
+      "每次贷款期限最长不超过6个月"
+    ],
+    "plain": true,
+    "layout": true,
+    "mupdf": true,
+    "indexed": true,
+    "pages": [
+      [
+        4
+      ],
+      [
+        4
+      ]
+    ],
+    "original": [
+      "现金价值的80%扣除各项欠款后的余额",
+      "每次贷款期限最长不超过6个月"
+    ]
+  },
+  {
+    "id": "43",
+    "product_id": 9,
+    "kind": "期限",
+    "query": "出事后最迟几天必须告诉保险公司？",
+    "evidence": [
+      "事故发生后应当在10日内通知"
+    ],
+    "plain": true,
+    "layout": true,
+    "mupdf": true,
+    "indexed": true,
+    "pages": [
+      [
+        6
+      ]
+    ],
+    "original": [
+      "事故发生后应当在10日内通知"
+    ]
+  },
+  {
+    "id": "44",
+    "product_id": 9,
+    "kind": "组合",
+    "query": "理赔核定通常要几天？事情复杂呢？",
+    "evidence": [
+      "将在5日内作出核定",
+      "情形复杂的在30日内作出核定"
+    ],
+    "plain": true,
+    "layout": true,
+    "mupdf": true,
+    "indexed": true,
+    "pages": [
+      [
+        6
+      ],
+      [
+        6
+      ]
+    ],
+    "original": [
+      "将在5日内作出核定",
+      "情形复杂的，在30日内作出核定"
+    ]
+  },
+  {
+    "id": "45",
+    "product_id": 9,
+    "kind": "例外",
+    "query": "受益人有好几个但没有约定份额时怎么分？",
+    "evidence": [
+      "各受益人按照相等份额享有受益权"
+    ],
+    "plain": true,
+    "layout": true,
+    "mupdf": true,
+    "indexed": true,
+    "pages": [
+      [
+        3
+      ]
+    ],
+    "original": [
+      "各受益人按照相等份额享有受益权"
+    ]
+  },
+  {
+    "id": "46",
+    "product_id": 10,
+    "kind": "组合",
+    "query": "换工作多久要书面通知？换到拒保职业还赔不赔？",
+    "evidence": [
+      "15日内以书面形式通知保险人",
+      "拒保范围内的保险人不承担给付保险金责任"
+    ],
+    "plain": true,
+    "layout": true,
+    "mupdf": true,
+    "indexed": true,
+    "pages": [
+      [
+        2
+      ],
+      [
+        2
+      ]
+    ],
+    "original": [
+      "15日内以书面形式通知保险人",
+      "拒保范围内的，保险人不承担给付保险金责任"
+    ]
+  },
+  {
+    "id": "47",
+    "product_id": 10,
+    "kind": "例外",
+    "query": "猝死也算意外伤害吗？",
+    "evidence": [
+      "猝死自杀以及自伤均不属于意外伤害"
+    ],
+    "plain": true,
+    "layout": true,
+    "mupdf": true,
+    "indexed": true,
+    "pages": [
+      [
+        3
+      ]
+    ],
+    "original": [
+      "猝死、自杀以及自伤均不属于意外伤害"
+    ]
+  },
+  {
+    "id": "48",
+    "product_id": 10,
+    "kind": "组合",
+    "query": "一次意外有多处伤残，等级不同和相同分别怎么评？",
+    "evidence": [
+      "以最重的残疾等级作为最终的评定结论",
+      "最多晋升一级"
+    ],
+    "plain": true,
+    "layout": true,
+    "mupdf": true,
+    "indexed": true,
+    "pages": [
+      [
+        3
+      ],
+      [
+        3
+      ]
+    ],
+    "original": [
+      "以最重的残疾等级作为最终的评定结论",
+      "最多晋升一级"
+    ]
+  },
+  {
+    "id": "49",
+    "product_id": 10,
+    "kind": "资料",
+    "query": "宣告死亡申请身故保险金谁出具证明？",
+    "evidence": [
+      "法院出具的宣告死亡证明文件"
+    ],
+    "plain": true,
+    "layout": true,
+    "mupdf": true,
+    "indexed": true,
+    "pages": [
+      [
+        5
+      ]
+    ],
+    "original": [
+      "法院出具的宣告死亡证明文件"
+    ]
+  },
+  {
+    "id": "50",
+    "product_id": 10,
+    "kind": "例外",
+    "query": "喝醉期间发生事故有免责吗？",
+    "evidence": [
+      "被保险人醉酒或受毒品管制药物的影响期间"
+    ],
+    "plain": true,
+    "layout": true,
+    "mupdf": true,
+    "indexed": true,
+    "pages": [
+      [
+        4
+      ]
+    ],
+    "original": [
+      "被保险人醉酒或受毒品、管制药物的影响期间"
+    ]
+  },
+  {
+    "id": "51",
+    "product_id": 11,
+    "kind": "期限",
+    "query": "法院宣告死亡后来又生还，多久内退还赔款？",
+    "evidence": [
+      "生还后30日内退还保险人给付的身故保险金"
+    ],
+    "plain": true,
+    "layout": true,
+    "mupdf": true,
+    "indexed": true,
+    "pages": [
+      [
+        3
+      ]
+    ],
+    "original": [
+      "生还后30日内退还保险人给付的身故保险金"
+    ]
+  },
+  {
+    "id": "52",
+    "product_id": 11,
+    "kind": "例外",
+    "query": "先赔了残疾保险金又身故，之前给的钱要扣吗？",
+    "evidence": [
+      "身故保险金应扣除已给付的保险金"
+    ],
+    "plain": true,
+    "layout": true,
+    "mupdf": true,
+    "indexed": true,
+    "pages": [
+      [
+        3
+      ]
+    ],
+    "original": [
+      "身故保险金应扣除已给付的保险金"
+    ]
+  },
+  {
+    "id": "53",
+    "product_id": 11,
+    "kind": "组合",
+    "query": "出了事要及时通知吗？不可抗力造成的延迟怎么办？",
+    "evidence": [
+      "保险事故发生后应当及时通知保险人",
+      "不包括因不可抗力而导致的迟延"
+    ],
+    "plain": true,
+    "layout": true,
+    "mupdf": true,
+    "indexed": true,
+    "pages": [
+      [
+        5
+      ],
+      [
+        5
+      ]
+    ],
+    "original": [
+      "保险事故发生后，应当及时通知保险人",
+      "不包括因不可抗力而导致的迟延"
+    ]
+  },
+  {
+    "id": "54",
+    "product_id": 11,
+    "kind": "资料",
+    "query": "办残疾理赔需要什么鉴定和事故证明？",
+    "evidence": [
+      "残疾程度鉴定诊断书",
+      "事发当地政府有关部门出具的意外伤害事故证明"
+    ],
+    "plain": true,
+    "layout": true,
+    "mupdf": true,
+    "indexed": true,
+    "pages": [
+      [
+        6
+      ],
+      [
+        5,
+        6
+      ]
+    ],
+    "original": [
+      "残疾程度鉴定诊断书",
+      "事发当地政府有关部门出具的意外伤害事故证明"
+    ]
+  },
+  {
+    "id": "55",
+    "product_id": 11,
+    "kind": "例外",
+    "query": "已经领过保险金还能按一般流程解除合同吗？",
+    "evidence": [
+      "保险人已根据本保险合同约定给付保险金的除外"
+    ],
+    "plain": true,
+    "layout": true,
+    "mupdf": true,
+    "indexed": true,
+    "pages": [
+      [
+        2
+      ]
+    ],
+    "original": [
+      "保险人已根据本保险合同约定给付保险金的除外"
+    ]
+  },
+  {
+    "id": "56",
+    "product_id": 12,
+    "kind": "组合",
+    "query": "学生年龄上限和幼儿最低月龄分别是多少？",
+    "evidence": [
+      "含40周岁的全日制",
+      "18个月以上含18个月的幼儿"
+    ],
+    "plain": true,
+    "layout": true,
+    "mupdf": true,
+    "indexed": true,
+    "pages": [
+      [
+        1
+      ],
+      [
+        1
+      ]
+    ],
+    "original": [
+      "含40周岁）的全日制",
+      "18个月以上（含18个月）的幼儿"
+    ]
+  },
+  {
+    "id": "57",
+    "product_id": 12,
+    "kind": "定义",
+    "query": "跳伞和滑雪在高风险运动里吗？",
+    "evidence": [
+      "滑雪滑冰跳伞"
+    ],
+    "plain": true,
+    "layout": true,
+    "mupdf": true,
+    "indexed": true,
+    "pages": [
+      [
+        5
+      ]
+    ],
+    "original": [
+      "滑雪、滑冰、跳伞"
+    ]
+  },
+  {
+    "id": "58",
+    "product_id": 12,
+    "kind": "金额",
+    "query": "分期缴费没交当期保费，现金价值怎么算？",
+    "evidence": [
+      "未交纳当期保险费的现金价值为零"
+    ],
+    "plain": true,
+    "layout": true,
+    "mupdf": true,
+    "indexed": true,
+    "pages": [
+      [
+        6
+      ]
+    ],
+    "original": [
+      "未交纳当期保险费的，现金价值为零"
+    ]
+  },
+  {
+    "id": "59",
+    "product_id": 12,
+    "kind": "资料",
+    "query": "索赔材料没交全，保险方要怎么通知补件？",
+    "evidence": [
+      "应当及时一次性通知投保人被保险人或者受益人补充提供"
+    ],
+    "plain": true,
+    "layout": true,
+    "mupdf": true,
+    "indexed": true,
+    "pages": [
+      [
+        3
+      ]
+    ],
+    "original": [
+      "应当及时一次性通知投保人、被保险人或者受益人补充提供"
+    ]
+  },
+  {
+    "id": "60",
+    "product_id": 12,
+    "kind": "例外",
+    "query": "没有特别约定时谁领意外伤残保险金？",
+    "evidence": [
+      "意外伤残保险金受益人为被保险人本人"
+    ],
+    "plain": true,
+    "layout": true,
+    "mupdf": true,
+    "indexed": true,
+    "pages": [
+      [
+        1
+      ]
+    ],
+    "original": [
+      "意外伤残保险金受益人为被保险人本人"
+    ]
+  }
+]

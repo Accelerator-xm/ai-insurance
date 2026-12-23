@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="464" viewBox="0 0 960 464">
+<title>从原页到索引，关键条款还在吗？</title>
+<style>text{font-family:Arial,"Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-serif}</style>
+<rect x="0" y="0" width="960.00" height="464" rx="16" fill="#f7fafd"/>
+<text x="32" y="43" font-size="25" fill="#132e48" font-weight="700" text-anchor="start">从原页到索引，关键条款还在吗？</text>
+<text x="32" y="73" font-size="15" fill="#486078" font-weight="400" text-anchor="start">左侧按题检查完整证据，右侧按产品计算原文连续 16 字片段的覆盖率。</text>
+<text x="32" y="124" font-size="17" fill="#132e48" font-weight="600" text-anchor="start">PyPDF · 普通</text>
+<text x="396" y="124" font-size="18" fill="#04776c" font-weight="700" text-anchor="end">60 / 60</text>
+<rect x="32" y="138" width="364.00" height="14" rx="5" fill="#e7eef3"/>
+<rect x="32" y="138" width="364.00" height="14" rx="5" fill="#04776c"/>
+<text x="32" y="202" font-size="17" fill="#132e48" font-weight="600" text-anchor="start">PyPDF · 布局</text>
+<text x="396" y="202" font-size="18" fill="#04776c" font-weight="700" text-anchor="end">60 / 60</text>
+<rect x="32" y="216" width="364.00" height="14" rx="5" fill="#e7eef3"/>
+<rect x="32" y="216" width="364.00" height="14" rx="5" fill="#04776c"/>
+<text x="32" y="280" font-size="17" fill="#132e48" font-weight="600" text-anchor="start">PyMuPDF</text>
+<text x="396" y="280" font-size="18" fill="#04776c" font-weight="700" text-anchor="end">59 / 60</text>
+<rect x="32" y="294" width="364.00" height="14" rx="5" fill="#e7eef3"/>
+<rect x="32" y="294" width="357.93" height="14" rx="5" fill="#04776c"/>
+<text x="32" y="358" font-size="17" fill="#132e48" font-weight="600" text-anchor="start">已入库的章节</text>
+<text x="396" y="358" font-size="18" fill="#04776c" font-weight="700" text-anchor="end">50 / 60</text>
+<rect x="32" y="372" width="364.00" height="14" rx="5" fill="#e7eef3"/>
+<rect x="32" y="372" width="303.33" height="14" rx="5" fill="#04776c"/>
+<text x="32" y="432" font-size="14" fill="#486078" font-weight="400" text-anchor="start">标注依照 PyPDF 普通模式逐页核验。</text>
+<text x="462" y="116" font-size="14" fill="#132e48" font-weight="400" text-anchor="start">产品 01  ·  63 页</text>
+<rect x="590" y="103" width="246.00" height="14" rx="3" fill="#e7eef3"/>
+<rect x="590" y="103" width="59.21" height="14" rx="3" fill="#b85a26"/>
+<text x="912" y="115" font-size="15" fill="#132e48" font-weight="600" text-anchor="end">24.1%</text>
+<text x="462" y="144" font-size="14" fill="#132e48" font-weight="400" text-anchor="start">产品 02  ·  50 页</text>
+<rect x="590" y="131" width="246.00" height="14" rx="3" fill="#e7eef3"/>
+<rect x="590" y="131" width="67.87" height="14" rx="3" fill="#b85a26"/>
+<text x="912" y="143" font-size="15" fill="#132e48" font-weight="600" text-anchor="end">27.6%</text>
+<text x="462" y="172" font-size="14" fill="#132e48" font-weight="400" text-anchor="start">产品 03  ·  51 页</text>
+<rect x="590" y="159" width="246.00" height="14" rx="3" fill="#e7eef3"/>
+<rect x="590" y="159" width="70.16" height="14" rx="3" fill="#b85a26"/>
+<text x="912" y="171" font-size="15" fill="#132e48" font-weight="600" text-anchor="end">28.5%</text>
+<text x="462" y="200" font-size="14" fill="#132e48" font-weight="400" text-anchor="start">产品 04  ·  55 页</text>
+<rect x="590" y="187" width="246.00" height="14" rx="3" fill="#e7eef3"/>
+<rect x="590" y="187" width="49.20" height="14" rx="3" fill="#b85a26"/>
+<text x="912" y="199" font-size="15" fill="#132e48" font-weight="600" text-anchor="end">20.0%</text>
+<text x="462" y="228" font-size="14" fill="#132e48" font-weight="400" text-anchor="start">产品 05  ·  55 页</text>
+<rect x="590" y="215" width="246.00" height="14" rx="3" fill="#e7eef3"/>
+<rect x="590" y="215" width="50.13" height="14" rx="3" fill="#b85a26"/>
+<text x="912" y="227" font-size="15" fill="#132e48" font-weight="600" text-anchor="end">20.4%</text>
+<text x="462" y="256" font-size="14" fill="#132e48" font-weight="400" text-anchor="start">产品 06  ·  66 页</text>
+<rect x="590" y="243" width="246.00" height="14" rx="3" fill="#e7eef3"/>
+<rect x="590" y="243" width="65.31" height="14" rx="3" fill="#b85a26"/>
+<text x="912" y="255" font-size="15" fill="#132e48" font-weight="600" text-anchor="end">26.6%</text>
+<text x="462" y="284" font-size="14" fill="#132e48" font-weight="400" text-anchor="start">产品 07  ·  13 页</text>
+<rect x="590" y="271" width="246.00" height="14" rx="3" fill="#e7eef3"/>
+<rect x="590" y="271" width="200.79" height="14" rx="3" fill="#245a96"/>
+<text x="912" y="283" font-size="15" fill="#132e48" font-weight="600" text-anchor="end">81.6%</text>
+<text x="462" y="312" font-size="14" fill="#132e48" font-weight="400" text-anchor="start">产品 08  ·  13 页</text>
+<rect x="590" y="299" width="246.00" height="14" rx="3" fill="#e7eef3"/>
+<rect x="590" y="299" width="202.21" height="14" rx="3" fill="#245a96"/>
+<text x="912" y="311" font-size="15" fill="#132e48" font-weight="600" text-anchor="end">82.2%</text>
+<text x="462" y="340" font-size="14" fill="#132e48" font-weight="400" text-anchor="start">产品 09  ·  7 页</text>
+<rect x="590" y="327" width="246.00" height="14" rx="3" fill="#e7eef3"/>
+<rect x="590" y="327" width="220.59" height="14" rx="3" fill="#245a96"/>
+<text x="912" y="339" font-size="15" fill="#132e48" font-weight="600" text-anchor="end">89.7%</text>
+<text x="462" y="368" font-size="14" fill="#132e48" font-weight="400" text-anchor="start">产品 10  ·  7 页</text>
+<rect x="590" y="355" width="246.00" height="14" rx="3" fill="#e7eef3"/>
+<rect x="590" y="355" width="221.89" height="14" rx="3" fill="#245a96"/>
+<text x="912" y="367" font-size="15" fill="#132e48" font-weight="600" text-anchor="end">90.2%</text>
+<text x="462" y="396" font-size="14" fill="#132e48" font-weight="400" text-anchor="start">产品 11  ·  7 页</text>
+<rect x="590" y="383" width="246.00" height="14" rx="3" fill="#e7eef3"/>
+<rect x="590" y="383" width="221.89" height="14" rx="3" fill="#245a96"/>
+<text x="912" y="395" font-size="15" fill="#132e48" font-weight="600" text-anchor="end">90.2%</text>
+<text x="462" y="424" font-size="14" fill="#132e48" font-weight="400" text-anchor="start">产品 12  ·  6 页</text>
+<rect x="590" y="411" width="246.00" height="14" rx="3" fill="#e7eef3"/>
+<rect x="590" y="411" width="218.35" height="14" rx="3" fill="#245a96"/>
+<text x="912" y="423" font-size="15" fill="#132e48" font-weight="600" text-anchor="end">88.8%</text>
+</svg>

@@ -1,0 +1,902 @@
+[
+  {
+    "id": "01",
+    "expected": 1,
+    "returned": [
+      4,
+      5,
+      1
+    ],
+    "hit": true,
+    "filtered": [
+      1,
+      1,
+      1
+    ]
+  },
+  {
+    "id": "02",
+    "expected": 1,
+    "returned": [
+      1,
+      2,
+      7
+    ],
+    "hit": true,
+    "filtered": [
+      1,
+      1,
+      1
+    ]
+  },
+  {
+    "id": "03",
+    "expected": 1,
+    "returned": [
+      2,
+      2,
+      7
+    ],
+    "hit": false,
+    "filtered": [
+      1,
+      1,
+      1
+    ]
+  },
+  {
+    "id": "04",
+    "expected": 1,
+    "returned": [
+      1,
+      1,
+      1
+    ],
+    "hit": true,
+    "filtered": [
+      1,
+      1,
+      1
+    ]
+  },
+  {
+    "id": "05",
+    "expected": 1,
+    "returned": [
+      1,
+      1,
+      1
+    ],
+    "hit": false,
+    "filtered": [
+      1,
+      1,
+      1
+    ]
+  },
+  {
+    "id": "06",
+    "expected": 2,
+    "returned": [
+      1,
+      2,
+      1
+    ],
+    "hit": true,
+    "filtered": [
+      2,
+      2,
+      2
+    ]
+  },
+  {
+    "id": "07",
+    "expected": 2,
+    "returned": [
+      2,
+      1,
+      1
+    ],
+    "hit": true,
+    "filtered": [
+      2,
+      2,
+      2
+    ]
+  },
+  {
+    "id": "08",
+    "expected": 2,
+    "returned": [
+      2,
+      1,
+      1
+    ],
+    "hit": true,
+    "filtered": [
+      2,
+      2,
+      2
+    ]
+  },
+  {
+    "id": "09",
+    "expected": 2,
+    "returned": [
+      1,
+      2,
+      1
+    ],
+    "hit": false,
+    "filtered": [
+      2,
+      2,
+      2
+    ]
+  },
+  {
+    "id": "10",
+    "expected": 2,
+    "returned": [
+      1,
+      2,
+      1
+    ],
+    "hit": true,
+    "filtered": [
+      2,
+      2,
+      2
+    ]
+  },
+  {
+    "id": "11",
+    "expected": 3,
+    "returned": [
+      3,
+      3,
+      4
+    ],
+    "hit": true,
+    "filtered": [
+      3,
+      3,
+      3
+    ]
+  },
+  {
+    "id": "12",
+    "expected": 3,
+    "returned": [
+      3,
+      1,
+      1
+    ],
+    "hit": true,
+    "filtered": [
+      3,
+      3,
+      3
+    ]
+  },
+  {
+    "id": "13",
+    "expected": 3,
+    "returned": [
+      4,
+      5,
+      7
+    ],
+    "hit": false,
+    "filtered": [
+      3,
+      3,
+      3
+    ]
+  },
+  {
+    "id": "14",
+    "expected": 3,
+    "returned": [
+      2,
+      1,
+      8
+    ],
+    "hit": false,
+    "filtered": [
+      3,
+      3,
+      3
+    ]
+  },
+  {
+    "id": "15",
+    "expected": 3,
+    "returned": [
+      1,
+      1,
+      2
+    ],
+    "hit": false,
+    "filtered": [
+      3,
+      3,
+      3
+    ]
+  },
+  {
+    "id": "16",
+    "expected": 4,
+    "returned": [
+      6,
+      4,
+      5
+    ],
+    "hit": false,
+    "filtered": [
+      4,
+      4,
+      4
+    ]
+  },
+  {
+    "id": "17",
+    "expected": 4,
+    "returned": [
+      4,
+      5,
+      5
+    ],
+    "hit": true,
+    "filtered": [
+      4,
+      4,
+      4
+    ]
+  },
+  {
+    "id": "18",
+    "expected": 4,
+    "returned": [
+      4,
+      5,
+      5
+    ],
+    "hit": false,
+    "filtered": [
+      4,
+      4,
+      4
+    ]
+  },
+  {
+    "id": "19",
+    "expected": 4,
+    "returned": [
+      4,
+      5,
+      6
+    ],
+    "hit": true,
+    "filtered": [
+      4,
+      4,
+      4
+    ]
+  },
+  {
+    "id": "20",
+    "expected": 4,
+    "returned": [
+      2,
+      7,
+      9
+    ],
+    "hit": false,
+    "filtered": [
+      4,
+      4,
+      4
+    ]
+  },
+  {
+    "id": "21",
+    "expected": 5,
+    "returned": [
+      4,
+      5,
+      5
+    ],
+    "hit": true,
+    "filtered": [
+      5,
+      5,
+      5
+    ]
+  },
+  {
+    "id": "22",
+    "expected": 5,
+    "returned": [
+      5,
+      5,
+      4
+    ],
+    "hit": true,
+    "filtered": [
+      5,
+      5,
+      5
+    ]
+  },
+  {
+    "id": "23",
+    "expected": 5,
+    "returned": [
+      4,
+      5,
+      4
+    ],
+    "hit": true,
+    "filtered": [
+      5,
+      5,
+      5
+    ]
+  },
+  {
+    "id": "24",
+    "expected": 5,
+    "returned": [
+      6,
+      4,
+      5
+    ],
+    "hit": false,
+    "filtered": [
+      5,
+      5,
+      5
+    ]
+  },
+  {
+    "id": "25",
+    "expected": 5,
+    "returned": [
+      4,
+      5,
+      5
+    ],
+    "hit": false,
+    "filtered": [
+      5,
+      5,
+      5
+    ]
+  },
+  {
+    "id": "26",
+    "expected": 6,
+    "returned": [
+      6,
+      6,
+      6
+    ],
+    "hit": true,
+    "filtered": [
+      6,
+      6,
+      6
+    ]
+  },
+  {
+    "id": "27",
+    "expected": 6,
+    "returned": [
+      4,
+      5,
+      4
+    ],
+    "hit": false,
+    "filtered": [
+      6,
+      6,
+      6
+    ]
+  },
+  {
+    "id": "28",
+    "expected": 6,
+    "returned": [
+      6,
+      6,
+      6
+    ],
+    "hit": true,
+    "filtered": [
+      6,
+      6,
+      6
+    ]
+  },
+  {
+    "id": "29",
+    "expected": 6,
+    "returned": [
+      5,
+      6,
+      4
+    ],
+    "hit": true,
+    "filtered": [
+      6,
+      6,
+      6
+    ]
+  },
+  {
+    "id": "30",
+    "expected": 6,
+    "returned": [
+      6,
+      6,
+      1
+    ],
+    "hit": false,
+    "filtered": [
+      6,
+      6,
+      6
+    ]
+  },
+  {
+    "id": "31",
+    "expected": 7,
+    "returned": [
+      7,
+      9,
+      1
+    ],
+    "hit": false,
+    "filtered": [
+      7,
+      7,
+      7
+    ]
+  },
+  {
+    "id": "32",
+    "expected": 7,
+    "returned": [
+      7,
+      2,
+      6
+    ],
+    "hit": false,
+    "filtered": [
+      7,
+      7,
+      7
+    ]
+  },
+  {
+    "id": "33",
+    "expected": 7,
+    "returned": [
+      7,
+      8,
+      8
+    ],
+    "hit": true,
+    "filtered": [
+      7,
+      7,
+      7
+    ]
+  },
+  {
+    "id": "34",
+    "expected": 7,
+    "returned": [
+      1,
+      2,
+      7
+    ],
+    "hit": true,
+    "filtered": [
+      7,
+      7,
+      7
+    ]
+  },
+  {
+    "id": "35",
+    "expected": 7,
+    "returned": [
+      7,
+      2,
+      1
+    ],
+    "hit": false,
+    "filtered": [
+      7,
+      7,
+      7
+    ]
+  },
+  {
+    "id": "36",
+    "expected": 8,
+    "returned": [
+      7,
+      8,
+      8
+    ],
+    "hit": true,
+    "filtered": [
+      8,
+      8,
+      8
+    ]
+  },
+  {
+    "id": "37",
+    "expected": 8,
+    "returned": [
+      7,
+      2,
+      6
+    ],
+    "hit": false,
+    "filtered": [
+      8,
+      8,
+      8
+    ]
+  },
+  {
+    "id": "38",
+    "expected": 8,
+    "returned": [
+      7,
+      2,
+      8
+    ],
+    "hit": true,
+    "filtered": [
+      8,
+      8,
+      8
+    ]
+  },
+  {
+    "id": "39",
+    "expected": 8,
+    "returned": [
+      7,
+      9,
+      3
+    ],
+    "hit": false,
+    "filtered": [
+      8,
+      8,
+      8
+    ]
+  },
+  {
+    "id": "40",
+    "expected": 8,
+    "returned": [
+      8,
+      8,
+      8
+    ],
+    "hit": true,
+    "filtered": [
+      8,
+      8,
+      8
+    ]
+  },
+  {
+    "id": "41",
+    "expected": 9,
+    "returned": [
+      7,
+      9,
+      8
+    ],
+    "hit": true,
+    "filtered": [
+      9,
+      9,
+      9
+    ]
+  },
+  {
+    "id": "42",
+    "expected": 9,
+    "returned": [
+      7,
+      9,
+      8
+    ],
+    "hit": true,
+    "filtered": [
+      9,
+      9,
+      9
+    ]
+  },
+  {
+    "id": "43",
+    "expected": 9,
+    "returned": [
+      2,
+      7,
+      9
+    ],
+    "hit": true,
+    "filtered": [
+      9,
+      9,
+      9
+    ]
+  },
+  {
+    "id": "44",
+    "expected": 9,
+    "returned": [
+      7,
+      2,
+      4
+    ],
+    "hit": false,
+    "filtered": [
+      9,
+      9,
+      9
+    ]
+  },
+  {
+    "id": "45",
+    "expected": 9,
+    "returned": [
+      7,
+      2,
+      2
+    ],
+    "hit": false,
+    "filtered": [
+      9,
+      9,
+      9
+    ]
+  },
+  {
+    "id": "46",
+    "expected": 10,
+    "returned": [
+      6,
+      10,
+      11
+    ],
+    "hit": true,
+    "filtered": [
+      10,
+      10,
+      10
+    ]
+  },
+  {
+    "id": "47",
+    "expected": 10,
+    "returned": [
+      8,
+      12,
+      9
+    ],
+    "hit": false,
+    "filtered": [
+      10,
+      10,
+      10
+    ]
+  },
+  {
+    "id": "48",
+    "expected": 10,
+    "returned": [
+      10,
+      11,
+      12
+    ],
+    "hit": true,
+    "filtered": [
+      10,
+      10,
+      10
+    ]
+  },
+  {
+    "id": "49",
+    "expected": 10,
+    "returned": [
+      2,
+      7,
+      10
+    ],
+    "hit": true,
+    "filtered": [
+      10,
+      10,
+      10
+    ]
+  },
+  {
+    "id": "50",
+    "expected": 10,
+    "returned": [
+      12,
+      8,
+      10
+    ],
+    "hit": false,
+    "filtered": [
+      10,
+      10,
+      10
+    ]
+  },
+  {
+    "id": "51",
+    "expected": 11,
+    "returned": [
+      7,
+      8,
+      9
+    ],
+    "hit": false,
+    "filtered": [
+      11,
+      11,
+      11
+    ]
+  },
+  {
+    "id": "52",
+    "expected": 11,
+    "returned": [
+      1,
+      2,
+      7
+    ],
+    "hit": false,
+    "filtered": [
+      11,
+      11,
+      11
+    ]
+  },
+  {
+    "id": "53",
+    "expected": 11,
+    "returned": [
+      10,
+      11,
+      7
+    ],
+    "hit": true,
+    "filtered": [
+      11,
+      11,
+      11
+    ]
+  },
+  {
+    "id": "54",
+    "expected": 11,
+    "returned": [
+      10,
+      11,
+      12
+    ],
+    "hit": true,
+    "filtered": [
+      11,
+      11,
+      11
+    ]
+  },
+  {
+    "id": "55",
+    "expected": 11,
+    "returned": [
+      1,
+      2,
+      3
+    ],
+    "hit": false,
+    "filtered": [
+      11,
+      11,
+      11
+    ]
+  },
+  {
+    "id": "56",
+    "expected": 12,
+    "returned": [
+      12,
+      12,
+      1
+    ],
+    "hit": true,
+    "filtered": [
+      12,
+      12,
+      12
+    ]
+  },
+  {
+    "id": "57",
+    "expected": 12,
+    "returned": [
+      12,
+      4,
+      5
+    ],
+    "hit": true,
+    "filtered": [
+      12,
+      12,
+      12
+    ]
+  },
+  {
+    "id": "58",
+    "expected": 12,
+    "returned": [
+      12,
+      7,
+      2
+    ],
+    "hit": true,
+    "filtered": [
+      12,
+      12,
+      12
+    ]
+  },
+  {
+    "id": "59",
+    "expected": 12,
+    "returned": [
+      6,
+      1,
+      2
+    ],
+    "hit": false,
+    "filtered": [
+      12,
+      12,
+      12
+    ]
+  },
+  {
+    "id": "60",
+    "expected": 12,
+    "returned": [
+      2,
+      2,
+      10
+    ],
+    "hit": false,
+    "filtered": [
+      12,
+      12,
+      12
+    ]
+  }
+]

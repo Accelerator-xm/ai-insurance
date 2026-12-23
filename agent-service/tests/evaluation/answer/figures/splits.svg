@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="392" viewBox="0 0 960 392">
+<title>保持语料和向量模型一致，只改变切分与返回方式</title>
+<style>text{font-family:Arial,"Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-serif}</style>
+<rect x="0" y="0" width="960.00" height="392" rx="16" fill="#f7fafd"/>
+<text x="32" y="43" font-size="25" fill="#132e48" font-weight="700" text-anchor="start">保持语料和向量模型一致，只改变切分与返回方式</text>
+<text x="32" y="73" font-size="15" fill="#486078" font-weight="400" text-anchor="start">相同产品内按 L2 距离精确排序  ·  固定窗与递归均为 500 字、重叠 50 字  ·  结果最多 3 条</text>
+<rect x="238" y="98" width="16.00" height="12" rx="2" fill="#245a96"/>
+<text x="260" y="110" font-size="14" fill="#132e48" font-weight="400" text-anchor="start">首条集齐</text>
+<rect x="354" y="98" width="16.00" height="12" rx="2" fill="#7fd1bd"/>
+<text x="376" y="110" font-size="14" fill="#132e48" font-weight="400" text-anchor="start">第 2–3 条补齐</text>
+<rect x="516" y="98" width="16.00" height="12" rx="2" fill="#e7eef3"/>
+<text x="538" y="110" font-size="14" fill="#132e48" font-weight="400" text-anchor="start">未集齐</text>
+<text x="735" y="110" font-size="14" fill="#132e48" font-weight="400" text-anchor="start">Top 3 命中</text>
+<text x="917" y="110" font-size="14" fill="#132e48" font-weight="400" text-anchor="end">平均字数</text>
+<text x="32" y="150" font-size="17" fill="#132e48" font-weight="600" text-anchor="start">固定窗口</text>
+<rect x="238" y="132" width="470.00" height="24" rx="0" fill="#e7eef3"/>
+<rect x="238" y="132" width="352.50" height="24" rx="0" fill="#7fd1bd"/>
+<rect x="238" y="132" width="250.67" height="24" rx="0" fill="#245a96"/>
+<text x="246" y="150" font-size="15" fill="white" font-weight="700" text-anchor="start">32</text>
+<text x="735" y="150" font-size="18" fill="#04776c" font-weight="700" text-anchor="start">45/60</text>
+<text x="917" y="150" font-size="17" fill="#486078" font-weight="400" text-anchor="end">1442</text>
+<text x="32" y="198" font-size="17" fill="#132e48" font-weight="600" text-anchor="start">递归切分</text>
+<rect x="238" y="180" width="470.00" height="24" rx="0" fill="#e7eef3"/>
+<rect x="238" y="180" width="313.33" height="24" rx="0" fill="#7fd1bd"/>
+<rect x="238" y="180" width="211.50" height="24" rx="0" fill="#245a96"/>
+<text x="246" y="198" font-size="15" fill="white" font-weight="700" text-anchor="start">27</text>
+<text x="735" y="198" font-size="18" fill="#04776c" font-weight="700" text-anchor="start">40/60</text>
+<text x="917" y="198" font-size="17" fill="#486078" font-weight="400" text-anchor="end">990</text>
+<text x="32" y="246" font-size="17" fill="#132e48" font-weight="600" text-anchor="start">直接检索章节</text>
+<rect x="238" y="228" width="470.00" height="24" rx="0" fill="#e7eef3"/>
+<rect x="238" y="228" width="376.00" height="24" rx="0" fill="#7fd1bd"/>
+<rect x="238" y="228" width="313.33" height="24" rx="0" fill="#245a96"/>
+<text x="246" y="246" font-size="15" fill="white" font-weight="700" text-anchor="start">40</text>
+<text x="735" y="246" font-size="18" fill="#04776c" font-weight="700" text-anchor="start">48/60</text>
+<text x="917" y="246" font-size="17" fill="#486078" font-weight="400" text-anchor="end">1324</text>
+<text x="32" y="294" font-size="17" fill="#132e48" font-weight="600" text-anchor="start">带标题子块</text>
+<rect x="238" y="276" width="470.00" height="24" rx="0" fill="#e7eef3"/>
+<rect x="238" y="276" width="368.17" height="24" rx="0" fill="#7fd1bd"/>
+<rect x="238" y="276" width="313.33" height="24" rx="0" fill="#245a96"/>
+<text x="246" y="294" font-size="15" fill="white" font-weight="700" text-anchor="start">40</text>
+<text x="735" y="294" font-size="18" fill="#04776c" font-weight="700" text-anchor="start">47/60</text>
+<text x="917" y="294" font-size="17" fill="#486078" font-weight="400" text-anchor="end">854</text>
+<text x="32" y="342" font-size="17" fill="#132e48" font-weight="600" text-anchor="start">子块检索 → 父块返回</text>
+<rect x="238" y="324" width="470.00" height="24" rx="0" fill="#e7eef3"/>
+<rect x="238" y="324" width="376.00" height="24" rx="0" fill="#7fd1bd"/>
+<rect x="238" y="324" width="321.17" height="24" rx="0" fill="#245a96"/>
+<text x="246" y="342" font-size="15" fill="white" font-weight="700" text-anchor="start">41</text>
+<text x="735" y="342" font-size="18" fill="#04776c" font-weight="700" text-anchor="start">48/60</text>
+<text x="917" y="342" font-size="17" fill="#486078" font-weight="400" text-anchor="end">1172</text>
+</svg>

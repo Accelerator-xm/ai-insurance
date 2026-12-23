@@ -71,17 +71,35 @@ class RAGPipeline:
         await self._save_parent_chunks(product.id, parent_chunks)
 
     def _parse_and_optimize(self, clause_name: str) -> str:
-        # 1.使用MinerU解析PDF
+        # 1.使用MinerU解析PDF，首次解析后保存同名md到原PDF同级目录，后续直接读取
         file_path = Path(APP_ROOT / "data" / "raw" / "kb" / clause_name)
-        result = self._mineru.extract(str(file_path))
+        md_path = file_path.with_suffix(".md")
+
+        if md_path.exists():
+            logger.info(f"命中本地解析缓存，直接读取: {md_path.name}")
+            raw_markdown = md_path.read_text(encoding="utf-8")
+        else:
+            logger.info(f"首次调用MinerU解析PDF: {file_path.name}")
+            result = self._mineru.extract(str(file_path))
+            raw_markdown = result.markdown
+            md_path.write_text(raw_markdown, encoding="utf-8")
+            logger.info(f"已保存MinerU解析结果至: {md_path.name}")
 
         # 由于保险条款经常采用复杂的表格排版，直接解析出来的 Markdown 可能存在标题层级错误、段落错乱等问题
         # 2.使用大模型优化Markdown
         response = self._model.invoke(
             [
                 {"role": "system", "content": MARKDOWN_OPTIMIZATION_PROMPT},
-                {"role": "user", "content": result.markdown},
+                {"role": "user", "content": raw_markdown},
             ]
+        )
+        finish_reason = response.response_metadata.get("finish_reason")
+        logger.info(
+            "Markdown优化完成",
+            clause_name=clause_name,
+            raw_chars=len(raw_markdown),
+            optimized_chars=len(response.content),
+            finish_reason=finish_reason,
         )
         return response.content
 

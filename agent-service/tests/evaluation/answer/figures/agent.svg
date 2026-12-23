@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="476" viewBox="0 0 960 476">
+<title>智能体实测  /  意图分流与条款引用</title>
+<style>text{font-family:Arial,"Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-serif}</style>
+<rect x="0" y="0" width="960.00" height="476" rx="16" fill="#f7fafd"/>
+<text x="32" y="43" font-size="25" fill="#132e48" font-weight="700" text-anchor="start">智能体实测  /  意图分流与条款引用</text>
+<text x="32" y="73" font-size="15" fill="#486078" font-weight="400" text-anchor="start">本机 Qwen3.5 0.8B  ·  左侧为独立路由题，右侧为给出产品 ID 的 LangGraph 问答。</text>
+<text x="32" y="117" font-size="14" fill="#486078" font-weight="400" text-anchor="start">预期 ↓   预测 →</text>
+<text x="161" y="117" font-size="15" fill="#132e48" font-weight="600" text-anchor="middle">闲聊</text>
+<text x="32" y="166" font-size="16" fill="#132e48" font-weight="400" text-anchor="start">闲聊</text>
+<rect x="132" y="134" width="57.00" height="49" rx="6" fill="#04776c"/>
+<text x="161" y="166" font-size="18" fill="white" font-weight="600" text-anchor="middle">6</text>
+<rect x="194" y="134" width="57.00" height="49" rx="6" fill="#e7eef3"/>
+<text x="223" y="166" font-size="18" fill="#132e48" font-weight="600" text-anchor="middle">0</text>
+<rect x="256" y="134" width="57.00" height="49" rx="6" fill="#e7eef3"/>
+<text x="285" y="166" font-size="18" fill="#132e48" font-weight="600" text-anchor="middle">0</text>
+<rect x="318" y="134" width="57.00" height="49" rx="6" fill="#e7eef3"/>
+<text x="347" y="166" font-size="18" fill="#132e48" font-weight="600" text-anchor="middle">0</text>
+<rect x="380" y="134" width="57.00" height="49" rx="6" fill="#e7eef3"/>
+<text x="409" y="166" font-size="18" fill="#132e48" font-weight="600" text-anchor="middle">0</text>
+<text x="223" y="117" font-size="15" fill="#132e48" font-weight="600" text-anchor="middle">咨询</text>
+<text x="32" y="223" font-size="16" fill="#132e48" font-weight="400" text-anchor="start">咨询</text>
+<rect x="132" y="191" width="57.00" height="49" rx="6" fill="#e7eef3"/>
+<text x="161" y="223" font-size="18" fill="#132e48" font-weight="600" text-anchor="middle">0</text>
+<rect x="194" y="191" width="57.00" height="49" rx="6" fill="#04776c"/>
+<text x="223" y="223" font-size="18" fill="white" font-weight="600" text-anchor="middle">5</text>
+<rect x="256" y="191" width="57.00" height="49" rx="6" fill="#f7ca96"/>
+<text x="285" y="223" font-size="18" fill="#132e48" font-weight="600" text-anchor="middle">1</text>
+<rect x="318" y="191" width="57.00" height="49" rx="6" fill="#e7eef3"/>
+<text x="347" y="223" font-size="18" fill="#132e48" font-weight="600" text-anchor="middle">0</text>
+<rect x="380" y="191" width="57.00" height="49" rx="6" fill="#e7eef3"/>
+<text x="409" y="223" font-size="18" fill="#132e48" font-weight="600" text-anchor="middle">0</text>
+<text x="285" y="117" font-size="15" fill="#132e48" font-weight="600" text-anchor="middle">理赔</text>
+<text x="32" y="280" font-size="16" fill="#132e48" font-weight="400" text-anchor="start">理赔</text>
+<rect x="132" y="248" width="57.00" height="49" rx="6" fill="#e7eef3"/>
+<text x="161" y="280" font-size="18" fill="#132e48" font-weight="600" text-anchor="middle">0</text>
+<rect x="194" y="248" width="57.00" height="49" rx="6" fill="#e7eef3"/>
+<text x="223" y="280" font-size="18" fill="#132e48" font-weight="600" text-anchor="middle">0</text>
+<rect x="256" y="248" width="57.00" height="49" rx="6" fill="#04776c"/>
+<text x="285" y="280" font-size="18" fill="white" font-weight="600" text-anchor="middle">6</text>
+<rect x="318" y="248" width="57.00" height="49" rx="6" fill="#e7eef3"/>
+<text x="347" y="280" font-size="18" fill="#132e48" font-weight="600" text-anchor="middle">0</text>
+<rect x="380" y="248" width="57.00" height="49" rx="6" fill="#e7eef3"/>
+<text x="409" y="280" font-size="18" fill="#132e48" font-weight="600" text-anchor="middle">0</text>
+<text x="347" y="117" font-size="15" fill="#132e48" font-weight="600" text-anchor="middle">人工</text>
+<text x="32" y="337" font-size="16" fill="#132e48" font-weight="400" text-anchor="start">人工</text>
+<rect x="132" y="305" width="57.00" height="49" rx="6" fill="#e7eef3"/>
+<text x="161" y="337" font-size="18" fill="#132e48" font-weight="600" text-anchor="middle">0</text>
+<rect x="194" y="305" width="57.00" height="49" rx="6" fill="#e7eef3"/>
+<text x="223" y="337" font-size="18" fill="#132e48" font-weight="600" text-anchor="middle">0</text>
+<rect x="256" y="305" width="57.00" height="49" rx="6" fill="#f7ca96"/>
+<text x="285" y="337" font-size="18" fill="#132e48" font-weight="600" text-anchor="middle">1</text>
+<rect x="318" y="305" width="57.00" height="49" rx="6" fill="#04776c"/>
+<text x="347" y="337" font-size="18" fill="white" font-weight="600" text-anchor="middle">5</text>
+<rect x="380" y="305" width="57.00" height="49" rx="6" fill="#e7eef3"/>
+<text x="409" y="337" font-size="18" fill="#132e48" font-weight="600" text-anchor="middle">0</text>
+<text x="409" y="117" font-size="15" fill="#132e48" font-weight="600" text-anchor="middle">兜底</text>
+<text x="32" y="394" font-size="16" fill="#132e48" font-weight="400" text-anchor="start">兜底</text>
+<rect x="132" y="362" width="57.00" height="49" rx="6" fill="#f7ca96"/>
+<text x="161" y="394" font-size="18" fill="#132e48" font-weight="600" text-anchor="middle">1</text>
+<rect x="194" y="362" width="57.00" height="49" rx="6" fill="#e7eef3"/>
+<text x="223" y="394" font-size="18" fill="#132e48" font-weight="600" text-anchor="middle">0</text>
+<rect x="256" y="362" width="57.00" height="49" rx="6" fill="#e7eef3"/>
+<text x="285" y="394" font-size="18" fill="#132e48" font-weight="600" text-anchor="middle">0</text>
+<rect x="318" y="362" width="57.00" height="49" rx="6" fill="#f7ca96"/>
+<text x="347" y="394" font-size="18" fill="#132e48" font-weight="600" text-anchor="middle">2</text>
+<rect x="380" y="362" width="57.00" height="49" rx="6" fill="#04776c"/>
+<text x="409" y="394" font-size="18" fill="white" font-weight="600" text-anchor="middle">3</text>
+<text x="32" y="446" font-size="16" fill="#132e48" font-weight="600" text-anchor="start">路由命中 25/30   ·   异常 0</text>
+<text x="514" y="155" font-size="16" fill="#132e48" font-weight="600" text-anchor="start">执行条款工具</text>
+<text x="918" y="155" font-size="18" fill="#245a96" font-weight="700" text-anchor="end">12/12</text>
+<rect x="514" y="169" width="404.00" height="16" rx="4" fill="#e7eef3"/>
+<rect x="514" y="169" width="404.00" height="16" rx="4" fill="#245a96"/>
+<text x="514" y="231" font-size="16" fill="#132e48" font-weight="600" text-anchor="start">引用可回查且产品正确</text>
+<text x="918" y="231" font-size="18" fill="#245a96" font-weight="700" text-anchor="end">5/12</text>
+<rect x="514" y="245" width="404.00" height="16" rx="4" fill="#e7eef3"/>
+<rect x="514" y="245" width="168.33" height="16" rx="4" fill="#245a96"/>
+<text x="514" y="307" font-size="16" fill="#132e48" font-weight="600" text-anchor="start">引文包含全部标注短语</text>
+<text x="918" y="307" font-size="18" fill="#245a96" font-weight="700" text-anchor="end">4/12</text>
+<rect x="514" y="321" width="404.00" height="16" rx="4" fill="#e7eef3"/>
+<rect x="514" y="321" width="134.67" height="16" rx="4" fill="#245a96"/>
+<text x="514" y="383" font-size="16" fill="#132e48" font-weight="600" text-anchor="start">同时命中答案关键词</text>
+<text x="918" y="383" font-size="18" fill="#245a96" font-weight="700" text-anchor="end">4/12</text>
+<rect x="514" y="397" width="404.00" height="16" rx="4" fill="#e7eef3"/>
+<rect x="514" y="397" width="134.67" height="16" rx="4" fill="#245a96"/>
+</svg>

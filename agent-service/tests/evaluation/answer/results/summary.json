@@ -1,0 +1,146 @@
+{
+  "fixed": {
+    "n": 60,
+    "top1": 32,
+    "top3": 45,
+    "covered": 45,
+    "mrr": 0.6306,
+    "budget": 45,
+    "chars": 1442
+  },
+  "recursive": {
+    "n": 60,
+    "top1": 27,
+    "top3": 40,
+    "covered": 40,
+    "mrr": 0.55,
+    "budget": 40,
+    "chars": 990
+  },
+  "section": {
+    "n": 60,
+    "top1": 40,
+    "top3": 48,
+    "covered": 48,
+    "mrr": 0.7306,
+    "budget": 45,
+    "chars": 1324
+  },
+  "child": {
+    "n": 60,
+    "top1": 40,
+    "top3": 47,
+    "covered": 47,
+    "mrr": 0.7222,
+    "budget": 47,
+    "chars": 854
+  },
+  "parent": {
+    "n": 60,
+    "top1": 41,
+    "top3": 48,
+    "covered": 48,
+    "mrr": 0.7417,
+    "budget": 45,
+    "chars": 1172
+  },
+  "sparse_child": {
+    "n": 60,
+    "top1": 38,
+    "top3": 45,
+    "covered": 45,
+    "mrr": 0.6889,
+    "budget": 45,
+    "chars": 943
+  },
+  "sparse_parent": {
+    "n": 60,
+    "top1": 39,
+    "top3": 46,
+    "covered": 46,
+    "mrr": 0.7028,
+    "budget": 44,
+    "chars": 1447
+  },
+  "dense_child": {
+    "n": 60,
+    "top1": 40,
+    "top3": 47,
+    "covered": 47,
+    "mrr": 0.7222,
+    "budget": 47,
+    "chars": 854
+  },
+  "dense_parent": {
+    "n": 60,
+    "top1": 41,
+    "top3": 48,
+    "covered": 48,
+    "mrr": 0.7417,
+    "budget": 45,
+    "chars": 1172
+  },
+  "rrf_child": {
+    "n": 60,
+    "top1": 41,
+    "top3": 48,
+    "covered": 48,
+    "mrr": 0.7333,
+    "budget": 48,
+    "chars": 905
+  },
+  "rrf_parent": {
+    "n": 60,
+    "top1": 42,
+    "top3": 48,
+    "covered": 48,
+    "mrr": 0.7444,
+    "budget": 46,
+    "chars": 1195
+  },
+  "bge_child": {
+    "n": 60,
+    "top1": 42,
+    "top3": 49,
+    "covered": 49,
+    "mrr": 0.7528,
+    "budget": 49,
+    "chars": 970
+  },
+  "bge_parent": {
+    "n": 60,
+    "top1": 44,
+    "top3": 49,
+    "covered": 49,
+    "mrr": 0.7694,
+    "budget": 48,
+    "chars": 1420
+  },
+  "plain": {
+    "n": 60,
+    "top1": 35,
+    "top3": 50,
+    "covered": 41,
+    "mrr": 0.6917,
+    "budget": 50,
+    "chars": 1201
+  },
+  "pdf": {
+    "n": 60,
+    "top1": 39,
+    "top3": 52,
+    "covered": 42,
+    "mrr": 0.7528,
+    "budget": 52,
+    "chars": 1007
+  },
+  "dual": {
+    "n": 60,
+    "top1": 42,
+    "top3": 53,
+    "covered": 47,
+    "mrr": 0.7722,
+    "budget": 49,
+    "chars": 1435
+  }
+}

@@ -1,0 +1,2 @@
+# 独立安装到 .cache/plotlib，不改变服务环境。
+matplotlib==3.11.2

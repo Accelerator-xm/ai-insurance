@@ -1,0 +1,35 @@
+{
+  "chat_model": "deepseek-v4.1-flash-1017",
+  "rerank_model": "qwen3.7-text-rerank",
+  "chat_transport": "direct; proxy variables removed only for evaluation process",
+  "retrieval": "existing Milvus index and project ParentChunkRetriever; cloud rerank; existing local embedding",
+  "stages": {
+    "project": {
+      "status": "completed"
+    },
+    "project-routes": {
+      "status": "completed"
+    },
+    "project-answers": {
+      "status": "completed"
+    }
+  },
+  "cases_sha256": "8468af67fdd7d069a8da5d33bfb36272a1e7cb465719ca0f452322986165e363",
+  "routes_sha256": "d3796b3670180b578d5002549ad345507ac3f97d7ec8fad00844db05933b5cd0",
+  "environment_recovery": [
+    "Started existing sun-postgres, sun-etcd and sun-milvus containers",
+    "Reconnected existing sun-minio to deploy_insurance-net with minio alias; data and index preserved"
+  ],
+  "validation": {
+    "retrieval_cases": 60,
+    "route_cases": 30,
+    "answer_cases": 12,
+    "offline_unit_tests": 13,
+    "offline_unit_tests_status": "passed",
+    "cloud_results_complete": true,
+    "notebook_offline_execution": "passed",
+    "html_local_links": "passed",
+    "interactive_case_count": 60
+  },
+  "output_directory": "tests/evaluation/answer"
+}

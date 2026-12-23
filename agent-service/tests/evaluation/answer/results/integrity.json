@@ -1,0 +1,10 @@
+{
+  "unknown_id_blocked": true,
+  "incorrect_fact_blocked": false,
+  "previous_turn_isolated": true,
+  "old_parent_preserved": true,
+  "no_orphan_after_failure": false,
+  "missing_parent_filtered": false,
+  "retry_restored": true,
+  "wrong_product_filtered": false
+}

@@ -1,0 +1,242 @@
+[
+  {
+    "intent": "chitchat",
+    "query": "您好！",
+    "context": "",
+    "actual": "chitchat",
+    "rule": true,
+    "ms": 0
+  },
+  {
+    "intent": "chitchat",
+    "query": "谢谢你",
+    "context": "",
+    "actual": "chitchat",
+    "rule": true,
+    "ms": 0
+  },
+  {
+    "intent": "chitchat",
+    "query": "再见！",
+    "context": "",
+    "actual": "chitchat",
+    "rule": true,
+    "ms": 0
+  },
+  {
+    "intent": "chitchat",
+    "query": "今天心情很好",
+    "context": "",
+    "actual": "chitchat",
+    "rule": false,
+    "ms": 10692
+  },
+  {
+    "intent": "chitchat",
+    "query": "给我讲个笑话吧",
+    "context": "",
+    "actual": "chitchat",
+    "rule": false,
+    "ms": 1053
+  },
+  {
+    "intent": "chitchat",
+    "query": "你平时听音乐吗",
+    "context": "",
+    "actual": "chitchat",
+    "rule": false,
+    "ms": 917
+  },
+  {
+    "intent": "recommendation_plan",
+    "query": "帮我给孩子配个医疗险",
+    "context": "",
+    "actual": "recommendation_plan",
+    "rule": false,
+    "ms": 949
+  },
+  {
+    "intent": "recommendation_plan",
+    "query": "我有三千预算买什么保险好",
+    "context": "",
+    "actual": "recommendation_plan",
+    "rule": false,
+    "ms": 1051
+  },
+  {
+    "intent": "recommendation_plan",
+    "query": "想看看小蜜蜂的免责条款",
+    "context": "",
+    "actual": "recommendation_plan",
+    "rule": false,
+    "ms": 1043
+  },
+  {
+    "intent": "recommendation_plan",
+    "query": "想把刚才的方案换成更便宜的",
+    "context": "上一轮工作流：recommendation_plan 上一轮AI回复的信息：这套组合包含医疗险和意外险。",
+    "actual": "recommendation_plan",
+    "rule": false,
+    "ms": 1135
+  },
+  {
+    "intent": "recommendation_plan",
+    "query": "怎么给这个方案投保",
+    "context": "",
+    "actual": "recommendation_plan",
+    "rule": false,
+    "ms": 872
+  },
+  {
+    "intent": "recommendation_plan",
+    "query": "有比这款更便宜的吗",
+    "context": "上一轮工作流：recommendation_plan 上一轮AI回复的信息：推荐您考虑意外险。",
+    "actual": "claim",
+    "rule": false,
+    "ms": 1520
+  },
+  {
+    "intent": "claim",
+    "query": "我上个月的赔款到账了吗",
+    "context": "",
+    "actual": "claim",
+    "rule": false,
+    "ms": 1069
+  },
+  {
+    "intent": "claim",
+    "query": "我名下有哪些保单",
+    "context": "",
+    "actual": "claim",
+    "rule": false,
+    "ms": 1034
+  },
+  {
+    "intent": "claim",
+    "query": "住院后想报案应该怎么做",
+    "context": "",
+    "actual": "claim",
+    "rule": false,
+    "ms": 986
+  },
+  {
+    "intent": "claim",
+    "query": "申请表在哪下载",
+    "context": "上一轮工作流：claim 上一轮AI回复的信息：我可以帮你查理赔需要哪些材料。",
+    "actual": "claim",
+    "rule": false,
+    "ms": 875
+  },
+  {
+    "intent": "claim",
+    "query": "帮我查下案件最近的进度",
+    "context": "",
+    "actual": "claim",
+    "rule": false,
+    "ms": 636
+  },
+  {
+    "intent": "claim",
+    "query": "我的这次事故属于理赔责任吗",
+    "context": "",
+    "actual": "claim",
+    "rule": false,
+    "ms": 717
+  },
+  {
+    "intent": "human_handoff",
+    "query": "转人工",
+    "context": "",
+    "actual": "human_handoff",
+    "rule": false,
+    "ms": 672
+  },
+  {
+    "intent": "human_handoff",
+    "query": "请让真人客服接电话",
+    "context": "",
+    "actual": "human_handoff",
+    "rule": false,
+    "ms": 759
+  },
+  {
+    "intent": "human_handoff",
+    "query": "我要投诉服务态度",
+    "context": "",
+    "actual": "human_handoff",
+    "rule": false,
+    "ms": 671
+  },
+  {
+    "intent": "human_handoff",
+    "query": "不要机器人了请帮我转人工处理",
+    "context": "",
+    "actual": "human_handoff",
+    "rule": false,
+    "ms": 829
+  },
+  {
+    "intent": "human_handoff",
+    "query": "你们一直拒赔我要投诉",
+    "context": "",
+    "actual": "claim",
+    "rule": false,
+    "ms": 936
+  },
+  {
+    "intent": "human_handoff",
+    "query": "给我找个真人来",
+    "context": "",
+    "actual": "human_handoff",
+    "rule": false,
+    "ms": 603
+  },
+  {
+    "intent": "fallback",
+    "query": "……",
+    "context": "",
+    "actual": "fallback",
+    "rule": false,
+    "ms": 565
+  },
+  {
+    "intent": "fallback",
+    "query": "那个呢",
+    "context": "",
+    "actual": "chitchat",
+    "rule": false,
+    "ms": 579
+  },
+  {
+    "intent": "fallback",
+    "query": "123abc%%%",
+    "context": "",
+    "actual": "fallback",
+    "rule": false,
+    "ms": 1048
+  },
+  {
+    "intent": "fallback",
+    "query": "？？？",
+    "context": "",
+    "actual": "human_handoff",
+    "rule": false,
+    "ms": 1114
+  },
+  {
+    "intent": "fallback",
+    "query": "继续处理一下那个",
+    "context": "",
+    "actual": "human_handoff",
+    "rule": false,
+    "ms": 761
+  },
+  {
+    "intent": "fallback",
+    "query": "就这个",
+    "context": "",
+    "actual": "fallback",
+    "rule": false,
+    "ms": 983
+  }
+]
